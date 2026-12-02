@@ -4,7 +4,7 @@
 | Phase | Name | Status |
 |---|---|---|
 | P0 | Scaffold, config, mock adapters, test harness | done |
-| P1 | Design shell from template | todo |
+| P1 | Design shell from template | done |
 | P2 | Characters | todo |
 | P3 | Chat core with mock LLM | todo |
 | P4 | Context builder and memory | todo |
@@ -21,6 +21,7 @@
 
 ## Decisions
 - Docs (`agents.md`, `context.md`, `architecture.json`, `memory.md`, `workflows.md`) live in `Considerables/`, while code is generated at the project root.
+- P1 amendment: added `js/adapters/db/local/store.js` to P1's `owns` list in `architecture.json`.
 - Supabase for data, auth, storage, realtime (chosen over Cloudflare D1/R2).
 - Colab T4 for compute behind one gateway; free tunnel; URL stored in Supabase.
 - LLM, DB, storage, TTS, image are swappable adapters; model choice is a config toggle.
@@ -35,6 +36,7 @@
 - Rolling summary thresholds are config values, tuned during P4.
 - Template folder path: not yet logged.
 - P0 assumptions: `js/slots.js` enforces duplicate contribution IDs per slot and exports `resetSlots()` for tests; `js/adapters/index.js` accepts an optional `config` override for testing and caches by `kind:provider`; `js/adapters/db/index.js` returns a Proxy for missing optional domains (`jobs`, `backendConfig`) whose methods throw `NotSupported`.
+- P1 assumptions: `auth.js` persists a passwordless `users` map by email so user IDs remain stable across `signOut`/`signIn`; `storage/local.js` rejects leading `/` in paths and encodes binary data via `btoa` for browser/Node portability; `chats.rename` and `memories.add` throw `ValidationError` on empty or over-limit text.
 
 ## Known Issues / Lessons
 - None yet.
