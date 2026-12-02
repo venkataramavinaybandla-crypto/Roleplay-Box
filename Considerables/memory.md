@@ -5,7 +5,7 @@
 |---|---|---|
 | P0 | Scaffold, config, mock adapters, test harness | done |
 | P1 | Design shell from template | done |
-| P2 | Characters | todo |
+| P2 | Characters | done |
 | P3 | Chat core with mock LLM | todo |
 | P4 | Context builder and memory | todo |
 | P5 | Supabase db, auth, storage | todo |
@@ -22,6 +22,9 @@
 ## Decisions
 - Docs (`agents.md`, `context.md`, `architecture.json`, `memory.md`, `workflows.md`) live in `Considerables/`, while code is generated at the project root.
 - P1 amendment: added `js/adapters/db/local/store.js` to P1's `owns` list in `architecture.json`.
+- P2 amendment: added `tests/router.test.mjs` and P2 design-shell files to P2's `owns` list in `architecture.json`.
+- Page contract: `js/pages/<name>.js` default-exports `async render(ctx) -> Node`; optional exports `styles[]` and `title`; routing is by filename convention; page-specific CSS goes in `css/pages/<name>.css` and is declared through the page's `styles` export.
+- The `routes` slot is not implemented in v1; routing uses filename convention in `js/router.js`.
 - Supabase for data, auth, storage, realtime (chosen over Cloudflare D1/R2).
 - Colab T4 for compute behind one gateway; free tunnel; URL stored in Supabase.
 - LLM, DB, storage, TTS, image are swappable adapters; model choice is a config toggle.
@@ -34,9 +37,10 @@
 - Auth: email and password via Supabase.
 - Characters are private by default; public ones appear in Explore.
 - Rolling summary thresholds are config values, tuned during P4.
-- Template folder path: not yet logged.
+- Template folder path: `Template/taleweaver_visual_identity/DESIGN.md` (with `Template/home_taleweaver/code.html`).
 - P0 assumptions: `js/slots.js` enforces duplicate contribution IDs per slot and exports `resetSlots()` for tests; `js/adapters/index.js` accepts an optional `config` override for testing and caches by `kind:provider`; `js/adapters/db/index.js` returns a Proxy for missing optional domains (`jobs`, `backendConfig`) whose methods throw `NotSupported`.
 - P1 assumptions: `auth.js` persists a passwordless `users` map by email so user IDs remain stable across `signOut`/`signIn`; `storage/local.js` rejects leading `/` in paths and encodes binary data via `btoa` for browser/Node portability; `chats.rename` and `memories.add` throw `ValidationError` on empty or over-limit text.
+- P2 assumptions: `js/app.js` guards `window`/`document` access so it imports cleanly in Node 18+; `js/router.js` supports a `navigate(path)` function that dispatches `hashchange` when navigating to the current hash; visual browser check skipped in CLI-only environment.
 
 ## Known Issues / Lessons
 - None yet.

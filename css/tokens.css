@@ -1,0 +1,76 @@
+/* Role: Design system custom properties ported from the Taleweaver visual identity. */
+/* Inputs: None (root CSS custom properties). */
+/* Output: Color, typography, 4px spacing, radius, shadow, motion, z-index, and layout tokens. */
+/* Threats: Contrast drift, inconsistent spacing, hardcoded colors leaking into components. */
+/* Stack: CSS3 Custom Properties */
+
+:root {
+  --bg: #050507;
+  --surface: #0d0e13;
+  --surface-2: #1a1b21;
+  --surface-3: #292a2f;
+  --border: #1a1c24;
+  --border-strong: #2e3240;
+  --text: #f2efe9;
+  --text-muted: #9a9dab;
+  --accent: #e6e8f5;
+  --accent-hover: #ffffff;
+  --accent-contrast: #050507;
+  --accent-halo: #cdf3ff;
+  --danger: #ffb4ab;
+  --danger-bg: #93000a;
+  --success: #a7cdd8;
+  --focus-ring: #cdf3ff;
+  --focus-aura: rgba(115, 137, 204, 0.14);
+  --backdrop: rgba(5, 5, 7, 0.78);
+
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.75rem;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --shadow-halo: 0 0 12px var(--focus-aura);
+
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --z-base: 1;
+  --z-header: 40;
+  --z-drawer: 50;
+  --z-modal: 60;
+
+  --max-width-page: 70rem;
+  --max-width-reading: 48rem;
+}
