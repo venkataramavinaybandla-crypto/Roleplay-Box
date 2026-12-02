@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"outline-variant":"#46464b","on-surface-variant":"#c6c6cc","surface-container-lowest":"#0d0e13","tertiary-fixed":"#f2e0cb","on-error":"#690005","primary":"#ffffff","tertiary":"#ffffff","inverse-surface":"#e3e1e9","on-secondary":"#0d353e","surface-dim":"#121318","primary-fixed":"#e0e2ef","on-surface":"#e3e1e9","surface":"#121318","error-container":"#93000a","on-tertiary-fixed":"#231a0d","secondary-container":"#274c55","secondary-fixed":"#c3e9f5","surface-container":"#1e1f25","on-primary-fixed":"#181b24","on-tertiary":"#392f21","on-background":"#e3e1e9","on-primary":"#2d303a","tertiary-fixed-dim":"#d5c4b0","tertiary-container":"#f2e0cb","surface-tint":"#c4c6d2","on-secondary-fixed-variant":"#274c55","on-primary-container":"#61646f","surface-bright":"#38393f","inverse-on-surface":"#2f3036","secondary":"#a7cdd8","on-secondary-fixed":"#001f26","outline":"#909096","surface-container-highest":"#34343a","surface-container-low":"#1a1b21","error":"#ffb4ab","on-secondary-container":"#96bbc6","primary-container":"#e0e2ef","on-tertiary-container":"#6f6252","surface-container-high":"#292a2f","secondary-fixed-dim":"#a7cdd8","on-tertiary-fixed-variant":"#504536","primary-fixed-dim":"#c4c6d2","inverse-primary":"#5b5e69","surface-variant":"#34343a","background":"#121318","on-primary-fixed-variant":"#434751","on-error-container":"#ffdad6"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xs":"0.25rem","gutter-desktop":"1.5rem","space-xl":"2rem","space-lg":"1.25rem","space-md":"0.875rem","margin-desktop":"2rem","gutter":"1rem","space-sm":"0.5rem","margin":"1rem"},"fontFamily":{"headline-lg-mobile":["Newsreader"],"body-lg":["Inter"],"headline-xl":["Newsreader"],"body-sm":["Inter"],"label-sm":["Inter"],"label-md":["Inter"],"body-narrative":["Inter"],"headline-lg":["Newsreader"],"headline-md":["Newsreader"]},"fontSize":{"headline-lg-mobile":["1.5rem",{"lineHeight":"2rem","fontWeight":"400"}],"body-lg":["1rem",{"lineHeight":"1.6rem","fontWeight":"400"}],"headline-xl":["3rem",{"lineHeight":"3.5rem","letterSpacing":"-0.015em","fontWeight":"400"}],"body-sm":["0.875rem",{"lineHeight":"1.4rem","fontWeight":"400"}],"label-sm":["0.75rem",{"lineHeight":"0.95rem","fontWeight":"500"}],"label-md":["0.8125rem",{"lineHeight":"1rem","fontWeight":"500"}],"body-narrative":["0.9375rem",{"lineHeight":"1.6rem","fontWeight":"400"}],"headline-lg":["2rem",{"lineHeight":"2.5rem","fontWeight":"400"}],"headline-md":["1.25rem",{"lineHeight":"1.75rem","fontWeight":"500"}]}}}};</script></head><body class="bg-surface-container-lowest text-on-surface font-body-sm antialiased selection:bg-secondary-container selection:text-secondary-fixed"><header class="fixed top-0 left-0 right-0 h-14 z-50 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/30"><div class="w-full h-14 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><button class="p-space-xs text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[20px]">menu</span></button><div class="flex items-center gap-space-sm pl-space-xs"><span class="text-[17px] font-semibold tracking-[0.08em] text-primary uppercase" style="font-family: 'Fraunces', serif;">TALEWEAVER</span></div></div><div class="flex items-center gap-space-md"><button class="p-space-xs text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[19px]">notifications</span></button><div class="flex items-center gap-space-xs pl-space-xs cursor-pointer group"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDrRhCNwSksJW_hUZPeyoi98NHxMPqaO4LqAR1VwtHOUnaEFDSs4UBh5Ibd9io_YpeTVtgIRxJIllNttt2dr9h4Ycmyiflh9vMu8qA62E96cdsYbDtzPLMzvj2J780JsfRGz9kC98npQkbRydEfiFQ--nznyGGnWW4VFXc6mTQbZdcsZNzHvcIoUNMy74jdneANH9_lZK2W8wpkVRuNpq3_mUmVIfQxhR_ty3TmNZA"/><span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-on-surface transition-colors">expand_more</span></div></div></div></header><aside class="fixed left-0 top-14 bottom-0 w-[220px] z-40 bg-surface-container-lowest border-r border-outline-variant/30 flex flex-col justify-between py-space-md"><div class="flex flex-col gap-space-xs px-space-xs"><nav class="flex flex-col gap-[2px]" data-active-classes="text-primary bg-surface-container-low border-r-2 border-secondary font-medium"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all font-label-md text-label-md" data-path="home" href="#">Home</a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all font-label-md text-label-md" data-path="chats" href="#">Chats</a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm rounded-DEFAULT transition-all text-primary bg-surface-container-low border-r-2 border-secondary font-medium" data-path="create-character" href="#">Create character</a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all font-label-md text-label-md" data-path="personas" href="#">Personas</a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all font-label-md text-label-md" data-path="favorites" href="#">Favorites</a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all font-label-md text-label-md" data-path="settings" href="#">Settings</a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all font-label-md text-label-md" data-path="help" href="#">Help</a></nav></div><div class="px-space-md pt-space-md border-t border-outline-variant/20 flex flex-col gap-space-xs"><div class="flex flex-wrap gap-x-space-sm gap-y-space-xs text-[11px] font-label-sm text-on-surface-variant"><a class="hover:text-on-surface transition-colors" href="#">Terms</a><a class="hover:text-on-surface transition-colors" href="#">Privacy</a><a class="hover:text-on-surface transition-colors" href="#">Guidelines</a><a class="hover:text-on-surface transition-colors" href="#">Support</a></div><span class="text-[10px] text-outline font-label-sm tracking-wider uppercase pt-space-xs">v1.4.2</span></div></aside><div class="pl-[220px]"><main class="relative pt-14 min-h-screen bg-surface-container-lowest w-full px-gutter-desktop"><div class="flex flex-col w-full">
+<!-- Top Intro -->
+<div class="w-full max-w-[1100px] mx-auto pt-6 pb-8">
+<div class="flex flex-col gap-space-xs">
+<h1 class="text-[32px] leading-[40px] font-normal text-primary tracking-tight" style="font-family: 'Fraunces', serif;">Create character</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-normal">Draft a new persona with memory, voice, and distinctive opening scenes.</p>
+</div>
+</div>
+<!-- Two-column Workspace -->
+<div class="w-full max-w-[1100px] mx-auto pb-28">
+<div class="flex flex-col lg:flex-row gap-8 items-start">
+<!-- LEFT COLUMN: Detailed Creation Form (approx 660px) -->
+<form class="w-full lg:w-[660px] flex-shrink-0 flex flex-col gap-6" onsubmit="event.preventDefault();">
+<!-- 1. Character Image Section -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Character portrait</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Step 1 of 8</span>
+</div>
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+<!-- Portrait Crop Frame -->
+<div class="relative w-28 h-36 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container-low group">
+<img class="w-full h-full object-cover object-top filter contrast-[1.05]" data-alt="Intense and weather-beaten fantasy sky-pirate captain with silver-streaked dark hair, high-collared navy and brass coat, quiet resolute gaze, soft atmospheric storm lighting, deep matte shadows and subtle cinematic realism in charcoal, muted navy and ivory tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPvD_qVyeawlZpvaFZFJijK-pjSUez6v4644iQHFtRAJ7bcoMVfCsXw2G8TRZNed8ez44jkq5br6UZ1PWjEp0KGFr3x4zRgP4lRtiIKV66NgyA5JFTlw8pkf6LGh_Yn1gfnHTBMvUH4-R7KH0gaAIFMlO9olHW67u6hpR6ZI8U9FVEL0OI9S4UcqYYLqDrLXvJYTgPcvgQsztx7XkcpHmY2KJ9Uj4I7PapShM4G6g"/>
+<div class="absolute inset-0 bg-surface-container-lowest/30 pointer-events-none"></div>
+<div class="absolute top-1.5 right-1.5 bg-surface-container-lowest/80 text-[10px] text-on-surface-variant px-1.5 py-0.5 rounded font-label-sm">3:4</div>
+</div>
+<!-- Upload Controls & Guidelines -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2.5">
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">photo_camera</span>
+                  Change image
+                </button>
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">crop</span>
+                  Adjust crop
+                </button>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+                Recommended 3:4 portrait, at least 768×1024. JPG or PNG. Centered compositions framed from chest to brow yield the strongest dialogue presence.
+              </p>
+</div>
+</div>
+</div>
+<!-- 2. Character Name (With Required Plain-Language Validation Error) -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="char-name">Character name</label>
+<span class="font-label-sm text-label-sm text-error">Required</span>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm px-3.5 py-2.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-error transition-all" id="char-name" placeholder="e.g. Captain Vaelen, Lyra of Oakhaven" type="text" value="C"/>
+</div>
+<div class="flex items-center gap-1.5 pt-0.5">
+<span class="material-symbols-outlined text-error text-[15px]">error</span>
+<p class="font-label-sm text-label-sm text-error">Names must be at least 2 characters long.</p>
+</div>
+</div>
+<!-- 3. Tagline -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="char-tagline">Tagline</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="tagline-count">68 / 120</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">A short summary shown in search and browse.</p>
+<input class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm px-3.5 py-2.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-secondary transition-all" id="char-tagline" maxlength="120" placeholder="e.g., Retired sky-pirate captain running an illicit trade route" type="text" value="Fierce sky-pirate captain navigating the storm-swept Azure Trench."/>
+</div>
+<!-- 4. Persona (Backstory Context & Writing Tip) -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="char-persona">Persona &amp; behavioral context</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">412 / 2,048 words</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Provide inner motivation, conversational rhythm, relationship dynamics, and sensory habits.</p>
+<textarea class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm p-3.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-secondary transition-all resize-y leading-relaxed" id="char-persona" rows="6">Captain of the skyship Astraea. Weathered, fiercely loyal to his crew, and bound by a rigid code of skyfarer honor. Speaks with dry humor and quiet authority. He rarely raises his voice; when displeased, he lowers his pitch until listeners must lean in. Carries a dented silver pocket watch that ticks slightly out of tempo. Suspects every calm wind hides an imperial cutter, yet remains endlessly protective of waifs, drifters, and novice navigators seeking refuge aboard his decks.</textarea>
+<div class="flex items-start gap-2 bg-surface-container-low/70 px-3.5 py-2.5 rounded-DEFAULT mt-1">
+<span class="material-symbols-outlined text-[16px] text-secondary mt-0.5">lightbulb</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">
+<span class="text-on-surface font-medium">Tip:</span> Describe habits, tone of voice, and how they react under sudden pressure rather than solely cataloging backstory trivia.
+            </p>
+</div>
+</div>
+<!-- 5. Opening Scene -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="char-opening">Opening scene</label>
+<span class="font-label-sm text-label-sm text-secondary">Initiates chat</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">The initial post Taleweaver sends to ground the setting and spark the dialogue.</p>
+<textarea class="w-full bg-surface-container-low text-on-surface font-body-narrative text-body-narrative italic p-3.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-secondary transition-all resize-y leading-relaxed" id="char-opening" rows="4">"The scent of ozone and cured leather clings to the deck of the Astraea. Captain Vaelen adjusts his brass chronometer against the gale, peering across the cloudbreaks where the Azure Trench yawns black and silent. He turns his head slightly, his gaze fixing on you without warmth, yet without malice. 'Wind's shifting east,' he murmurs, pocketing the instrument with a soft snap. 'If you're joining the watch, grab a tether. We don't fish fools out of the slipstream.'"</textarea>
+</div>
+<!-- 6. Tags & Type-Ahead -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface">Tags</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 / 8 tags</span>
+</div>
+<!-- Active Chip Input Container -->
+<div class="flex flex-wrap items-center gap-2 p-2 rounded-lg bg-surface-container-low min-h-[46px]">
+<!-- Added Tags -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm">
+              Fantasy
+              <button class="text-on-surface-variant hover:text-on-surface transition-colors flex items-center" type="button">
+<span class="material-symbols-outlined text-[13px]">close</span>
+</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm">
+              Adventure
+              <button class="text-on-surface-variant hover:text-on-surface transition-colors flex items-center" type="button">
+<span class="material-symbols-outlined text-[13px]">close</span>
+</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm">
+              Mentor
+              <button class="text-on-surface-variant hover:text-on-surface transition-colors flex items-center" type="button">
+<span class="material-symbols-outlined text-[13px]">close</span>
+</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm">
+              Sky-Pirate
+              <button class="text-on-surface-variant hover:text-on-surface transition-colors flex items-center" type="button">
+<span class="material-symbols-outlined text-[13px]">close</span>
+</button>
+</span>
+<input class="flex-1 min-w-[140px] bg-transparent text-on-surface font-label-sm text-label-sm px-1.5 py-1 focus:outline-none placeholder:text-on-surface-variant" placeholder="Type tag &amp; press Enter..." type="text"/>
+</div>
+<!-- Suggested Tags -->
+<div class="flex flex-col gap-1.5 pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Suggested tags:</span>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all" type="button">+ Steampunk</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all" type="button">+ Airship</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all" type="button">+ Rogue</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all" type="button">+ Stoic</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all" type="button">+ Nautical</button>
+</div>
+</div>
+</div>
+<!-- 7. Visibility Settings -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex flex-col gap-3">
+<label class="font-label-md text-label-md text-on-surface">Visibility</label>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<!-- Public (Selected) -->
+<label class="relative flex flex-col p-3.5 rounded-lg bg-surface-container-low cursor-pointer transition-all">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-md text-label-md font-semibold text-primary">Public</span>
+<span class="w-3.5 h-3.5 rounded-full bg-secondary flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest"></span>
+</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-snug">Anyone can discover, share, and chat.</p>
+<input checked="" class="sr-only" name="visibility" type="radio" value="public"/>
+</label>
+<!-- Unlisted -->
+<label class="relative flex flex-col p-3.5 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-all">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-md text-label-md font-medium text-on-surface">Unlisted</span>
+<span class="w-3.5 h-3.5 rounded-full bg-surface-container-highest"></span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-snug">Only people with the link can chat.</p>
+<input class="sr-only" name="visibility" type="radio" value="unlisted"/>
+</label>
+<!-- Private -->
+<label class="relative flex flex-col p-3.5 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-all">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-md text-label-md font-medium text-on-surface">Private</span>
+<span class="w-3.5 h-3.5 rounded-full bg-surface-container-highest"></span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-snug">Exclusively accessible to your account.</p>
+<input class="sr-only" name="visibility" type="radio" value="private"/>
+</label>
+</div>
+</div>
+<!-- 8. Content Rating (Locked strictly to SFW) -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface">Content standard</label>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+              Strictly SFW
+            </span>
+</div>
+<div class="flex items-center gap-3.5 p-3 rounded-lg bg-surface-container-low">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-secondary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Safe For Work Policy Enforced</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+                Taleweaver is strictly SFW. All characters comply with our literary safety guidelines to foster uninterrupted, high-craft creative writing.
+              </p>
+</div>
+</div>
+</div>
+</form>
+<!-- RIGHT COLUMN: Live Preview (approx 360px) -->
+<aside class="w-full lg:w-[360px] flex-shrink-0 flex flex-col gap-5 sticky top-20">
+<!-- Live Preview Header -->
+<div class="flex items-center justify-between px-1">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-primary">Live preview</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">How your card appears on Home</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">visibility</span>
+</div>
+<!-- Replicated Home Card -->
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden flex flex-col shadow-xl">
+<!-- Card Image Header -->
+<div class="relative w-full h-56 bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover object-top" data-alt="Intense fantasy sky-pirate captain with silver-streaked dark hair, high-collared navy and brass coat, quiet resolute gaze, soft atmospheric storm lighting, deep matte shadows and subtle cinematic realism in charcoal, muted navy and ivory tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiH5uPCWrUy2xvLHc0Hpfk0-d59uHTu0zYvIERpXAZwnBG7gnl05x7vj5FYnq4hLT7_moLTclh-JGBM4pR2MsSDQAekE9EPP_VP-7p3HMH_oBtQm5uX75mSyWLxsRAc1A58-no1mu8GdIkgNrCdSKD11ys86nAChcrir0HBj_d_wjQzPRDQfo8C2DOZ8A90NapBXRdcp6CyB2CLdHjSRjLnF_wvwoUsMQnZHBKiJU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/20 to-transparent"></div>
+<!-- Badges -->
+<div class="absolute top-3 left-3">
+<span class="px-2 py-0.5 bg-surface-container-lowest/85 backdrop-blur-sm text-on-surface text-[11px] font-label-sm uppercase tracking-wider rounded font-medium">
+                Draft
+              </span>
+</div>
+<div class="absolute top-3 right-3">
+<button class="w-6 h-6 rounded-full bg-surface-container-lowest/70 backdrop-blur-sm text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">info</span>
+</button>
+</div>
+</div>
+<!-- Card Content Body -->
+<div class="p-4 flex flex-col gap-2.5 -mt-3 relative z-10">
+<div class="flex flex-col">
+<h3 class="font-headline-md text-headline-md font-semibold text-primary tracking-tight" id="preview-name">Captain Vaelen</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">@aurora_scribe</span>
+</div>
+<!-- Two-line Tagline -->
+<p class="font-body-sm text-body-sm text-on-surface line-clamp-2 leading-snug" id="preview-tagline">
+              Fierce sky-pirate captain navigating the storm-swept Azure Trench.
+            </p>
+<!-- Card Tags -->
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant text-[11px] font-label-sm">Fantasy</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant text-[11px] font-label-sm">Adventure</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant text-[11px] font-label-sm">Mentor</span>
+</div>
+<!-- Footer Stats -->
+<div class="flex items-center justify-between pt-2.5 mt-1 bg-surface-container-lowest">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span>0 chats</span>
+<span>•</span>
+<span>0 likes</span>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors flex items-center" type="button">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Discoverability Tip Callout -->
+<div class="bg-surface-container-lowest p-4 rounded-lg flex items-start gap-3">
+<span class="material-symbols-outlined text-[18px] text-secondary flex-shrink-0 mt-0.5">insights</span>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface font-medium">Tips for discoverability</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+              Characters with an evocative opening scene and 3+ tags receive 4× more conversation starts on Taleweaver.
+            </p>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<!-- Sticky Bottom Publish Bar -->
+<div class="fixed bottom-0 left-[220px] right-0 z-30 bg-surface-container-lowest/95 backdrop-blur-md px-gutter-desktop py-3">
+<div class="max-w-[1100px] mx-auto flex items-center justify-between">
+<!-- Auto-save timestamp -->
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Draft saved 2 minutes ago</span>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors" type="button">
+          Save draft
+        </button>
+<button class="relative px-5 py-2 rounded-lg bg-primary-container hover:bg-white text-on-primary-fixed font-label-md text-label-md font-medium transition-all shadow-sm flex items-center gap-1.5 group overflow-hidden" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-primary-fixed transition-transform group-hover:scale-110">auto_stories</span>
+<span>Publish character</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Live Binding Script for Form Inputs -->
+<script>
+    (function() {
+      const nameInput = document.getElementById('char-name');
+      const taglineInput = document.getElementById('char-tagline');
+      const previewName = document.getElementById('preview-name');
+      const previewTagline = document.getElementById('preview-tagline');
+      const taglineCount = document.getElementById('tagline-count');
+
+      if (nameInput && previewName) {
+        nameInput.addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          previewName.textContent = val.length > 0 ? val : 'Untitled Persona';
+        });
+      }
+
+      if (taglineInput && previewTagline && taglineCount) {
+        taglineInput.addEventListener('input', (e) => {
+          const val = e.target.value;
+          previewTagline.textContent = val.length > 0 ? val : 'Add a brief summary to introduce this character...';
+          taglineCount.textContent = `${val.length} / 120`;
+        });
+      }
+    })();
+  </script>
+</div></main></div></body></html>

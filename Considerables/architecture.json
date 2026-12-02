@@ -1,0 +1,117 @@
+{
+  "project": "Roleplay Box",
+  "tagline": "Step into Any Story",
+  "versions": { "v1": "text agent", "v2": "audio agent (tts)", "v3": "image agent, only deployed version" },
+  "stack": {
+    "frontend": "vanilla HTML/CSS/JS ES modules, no build step, Vercel at v3",
+    "data": "Supabase (Postgres, Auth, Storage, Realtime) via supabase-js from pinned CDN",
+    "gateway": "Python FastAPI in a 4-cell Colab notebook, llama.cpp llama-server for GGUF models",
+    "tests": "node --test with node:assert"
+  },
+  "config": {
+    "file": "js/config.js",
+    "keys": {
+      "LLM_PROVIDER": "mock | gateway",
+      "LLM_MODEL": "base | tenglish",
+      "DB_PROVIDER": "local | supabase",
+      "STORAGE_PROVIDER": "local | supabase",
+      "TTS_PROVIDER": "none | gateway (v2)",
+      "IMAGE_PROVIDER": "none | gateway (v3)",
+      "SUPABASE_URL": "public",
+      "SUPABASE_ANON_KEY": "public, safe only with RLS on",
+      "CONTEXT_TOKEN_BUDGET": "tunable",
+      "SUMMARY_TRIGGER_MESSAGES": "tunable",
+      "KEEP_RECENT_MESSAGES": "tunable",
+      "REQUEST_TIMEOUT_MS": "tunable"
+    }
+  },
+  "folders": {
+    "/": ["index.html", "agents.md", "context.md", "architecture.json", "memory.md", "workflows.md"],
+    "css/": ["tokens.css", "base.css", "components.css", "pages.css"],
+    "js/": ["config.js", "app.js", "router.js", "errors.js", "dom.js"],
+    "js/adapters/": ["index.js"],
+    "js/adapters/llm/": ["mock.js", "gateway.js"],
+    "js/adapters/db/": ["local.js", "supabase.js"],
+    "js/adapters/storage/": ["local.js", "supabase.js"],
+    "js/adapters/tts/": ["gateway.js (v2)"],
+    "js/adapters/image/": ["gateway.js (v3)"],
+    "js/core/": ["cardSchema.js", "promptBuilder.js", "summarizer.js", "moderation.js", "sse.js"],
+    "js/pages/": ["home.js", "explore.js", "character.js", "editor.js", "chat.js", "library.js"],
+    "js/components/": ["header.js", "characterCard.js", "messageBubble.js", "statusPill.js", "modal.js"],
+    "supabase/": ["schema.sql", "policies.sql", "seed.sql"],
+    "gateway/": ["roleplay_box_gateway.ipynb"],
+    "tests/": ["cardSchema.test.mjs", "promptBuilder.test.mjs", "summarizer.test.mjs", "sse.test.mjs", "moderation.test.mjs"]
+  },
+  "adapters": {
+    "rule": "Pages import only js/adapters/index.js. index.js reads config and returns the chosen provider. Providers share one contract.",
+    "llm": {
+      "streamChat": "({ messages, model, temperature, maxTokens, signal }) => AsyncGenerator<string>",
+      "complete": "({ messages, model, maxTokens, signal }) => Promise<string>",
+      "health": "() => Promise<{ ok: boolean, models: string[], capabilities: { text: boolean, tts: boolean, image: boolean } }>",
+      "errors": ["LlmError", "GatewayDown", "Unauthorized", "RateLimited"],
+      "wire_format": "OpenAI-compatible /v1/chat/completions with SSE"
+    },
+    "db": {
+      "auth": ["signUp(email,password)", "signIn(email,password)", "signOut()", "getUser()", "onAuthChange(cb)", "getAccessToken()"],
+      "characters": ["list({scope,query,tags})", "get(id)", "create(card)", "update(id,patch)", "remove(id)"],
+      "chats": ["list()", "create(characterId)", "get(id)", "rename(id,title)", "setSummary(id,text)", "remove(id)"],
+      "messages": ["list(chatId,{limit,before})", "add(chatId,role,content)", "update(id,content)", "removeFrom(chatId,messageId)"],
+      "memories": ["add(chatId,text)", "list(chatId)", "remove(id)"],
+      "jobs": ["create(job) (v2)", "get(id)", "subscribe(chatId,cb)"],
+      "backendConfig": ["getGatewayUrl()"]
+    },
+    "storage": {
+      "upload": "(file, path) => Promise<url>",
+      "getUrl": "(path) => string",
+      "remove": "(path) => Promise<void>"
+    },
+    "tts": { "speak": "({ text, voice, signal }) => Promise<{ jobId }> (v2)" },
+    "image": { "generate": "({ prompt, negative, size, seed, signal }) => Promise<{ jobId }> (v3)" }
+  },
+  "core": {
+    "cardSchema": "validate and normalize a character card; reject unknown or oversize fields",
+    "promptBuilder": "buildPrompt({ card, summary, memories, recent, userMessage, tokenBudget, userName }) => messages[]; system block first, trims oldest recent turns first",
+    "summarizer": "shouldSummarize(messageCount) and buildSummaryRequest(oldMessages, previousSummary) => messages[]",
+    "moderation": "checkInput(text) and checkOutput(text) => { allowed, reason }",
+    "sse": "parseSSE(readableStream) => AsyncGenerator<string>, tolerant of split chunks"
+  },
+  "schema": {
+    "profiles": ["id (uuid, = auth.users.id)", "display_name", "created_at"],
+    "characters": ["id", "owner_id", "name", "tagline", "avatar_path", "persona", "scenario", "greeting", "example_dialogue", "tags text[]", "visibility (private|public)", "voice_id (v2)", "created_at", "updated_at"],
+    "chats": ["id", "user_id", "character_id", "title", "summary", "summary_upto_message_id", "created_at", "updated_at"],
+    "messages": ["id", "chat_id", "role (user|assistant)", "content", "created_at"],
+    "memories": ["id", "chat_id", "text", "created_at"],
+    "jobs": ["id", "chat_id", "message_id", "type (tts|image)", "payload jsonb", "status (queued|running|done|failed)", "result_path", "error", "created_at"],
+    "backend_config": ["key (pk)", "value", "updated_at"],
+    "rls": "profiles, chats, messages, memories, jobs: owner only. characters: owner full access, public rows readable by all. backend_config: read for everyone, write only with service key."
+  },
+  "gateway": {
+    "cells": ["1 install", "2 load models", "3 gateway app", "4 tunnel and registration"],
+    "routes": {
+      "GET /health": "capabilities and loaded model names",
+      "POST /v1/chat/completions": "text, SSE stream (v1)",
+      "POST /v1/audio/speech": "v2",
+      "POST /v1/images/generate": "v3"
+    },
+    "guards": ["verify Supabase JWT", "CORS allowlist", "per-user rate limit", "request size cap", "GPU lock with text priority", "output moderation hook"],
+    "models": { "base": "untuned open-weight GGUF Q4_K_M, repo id set at top of cell 2", "tenglish": "merged fine-tune GGUF, optional, added later" },
+    "vram_note": "9B Q4 is about 6 GB; image and TTS models must load on demand or share the GPU lock. Measure on the T4 in P12."
+  },
+  "phases": {
+    "P0": { "goal": "Scaffold, config, adapter index, mock llm, local db, local storage, test harness", "files": ["index.html", "js/config.js", "js/errors.js", "js/adapters/**", "tests/sse.test.mjs"], "done_when": "site loads, adapter switch works from config, tests pass" },
+    "P1": { "goal": "Design shell ported from the template", "files": ["css/*", "js/components/header.js", "js/router.js", "js/pages/home.js"], "done_when": "all page routes render static layouts, responsive, keyboard operable" },
+    "P2": { "goal": "Characters: schema, editor, library, explore, seed cards", "files": ["js/core/cardSchema.js", "js/pages/explore.js", "js/pages/character.js", "js/pages/editor.js", "js/pages/library.js", "tests/cardSchema.test.mjs"], "done_when": "create, edit, delete, list work on the local provider" },
+    "P3": { "goal": "Chat UI with streaming, stop, regenerate, edit, delete on the mock LLM", "files": ["js/pages/chat.js", "js/components/messageBubble.js", "js/core/sse.js"], "done_when": "full conversation works offline, history persists locally" },
+    "P4": { "goal": "Prompt builder, rolling summary, memories", "files": ["js/core/promptBuilder.js", "js/core/summarizer.js", "tests/promptBuilder.test.mjs", "tests/summarizer.test.mjs"], "done_when": "token budget respected, oldest turns trimmed first, summary triggers at threshold" },
+    "P5": { "goal": "Supabase schema, RLS, auth UI, db and storage providers", "files": ["supabase/*", "js/adapters/db/supabase.js", "js/adapters/storage/supabase.js"], "done_when": "two test users cannot see each other's chats, switch is one config value" },
+    "P6": { "goal": "Colab gateway with base model", "files": ["gateway/roleplay_box_gateway.ipynb", "js/adapters/llm/gateway.js"], "done_when": "curl with a valid JWT streams tokens, invalid JWT gets 401, URL lands in backend_config" },
+    "P7": { "goal": "End-to-end on the base model, status pill, offline handling; v1 sign-off", "files": ["js/components/statusPill.js", "js/adapters/llm/gateway.js"], "done_when": "10 consecutive turns stream correctly, gateway-down shows a clear state and recovers" },
+    "P8": { "goal": "Moderation, rate limits, XSS safety, empty and error states", "files": ["js/core/moderation.js", "tests/moderation.test.mjs", "gateway cell 3"], "done_when": "unsafe input and output blocked, no raw innerHTML anywhere" },
+    "P9": { "goal": "v2 jobs table and worker loop", "files": ["supabase/schema.sql", "js/adapters/db/*", "gateway cell 3"], "done_when": "a queued job is picked up, finished, and the UI updates through Realtime" },
+    "P10": { "goal": "v2 text to speech endpoint, adapter, play button", "files": ["js/adapters/tts/gateway.js", "js/components/messageBubble.js", "gateway cell 3"], "done_when": "assistant reply can be played, failures degrade to text only" },
+    "P11": { "goal": "v2 voice per character; v2 sign-off", "files": ["js/pages/editor.js", "supabase/schema.sql"], "done_when": "voice choice saved and used" },
+    "P12": { "goal": "v3 image endpoint with GPU lock and queue", "files": ["gateway cell 2 and 3", "js/adapters/image/gateway.js"], "done_when": "text and image requests coexist without OOM on the T4" },
+    "P13": { "goal": "v3 scene-to-image prompt and gallery", "files": ["js/pages/chat.js", "js/components/messageBubble.js"], "done_when": "image appears in chat from a scene, stored and reloadable" },
+    "P14": { "goal": "Deploy v3 to Vercel and run the final checklist", "files": ["vercel config if needed", "README.md"], "done_when": "deployed site passes the workflows.md checkpoint end to end" }
+  }
+}

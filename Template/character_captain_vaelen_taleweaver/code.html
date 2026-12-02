@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-primary":"#2d303a","surface-container":"#1e1f25","secondary-container":"#274c55","on-primary-container":"#61646f","on-background":"#e3e1e9","background":"#121318","secondary":"#a7cdd8","on-error-container":"#ffdad6","on-tertiary-fixed-variant":"#504536","on-primary-fixed":"#181b24","on-surface-variant":"#c6c6cc","on-primary-fixed-variant":"#434751","on-secondary-container":"#96bbc6","surface-bright":"#38393f","surface-variant":"#34343a","primary-fixed":"#e0e2ef","outline":"#909096","error":"#ffb4ab","on-tertiary-container":"#6f6252","on-tertiary":"#392f21","on-secondary-fixed-variant":"#274c55","inverse-on-surface":"#2f3036","primary-container":"#e0e2ef","tertiary-fixed-dim":"#d5c4b0","tertiary-container":"#f2e0cb","on-tertiary-fixed":"#231a0d","surface-dim":"#121318","outline-variant":"#46464b","on-secondary":"#0d353e","inverse-surface":"#e3e1e9","tertiary":"#ffffff","surface-tint":"#c4c6d2","on-surface":"#e3e1e9","secondary-fixed":"#c3e9f5","surface-container-high":"#292a2f","primary-fixed-dim":"#c4c6d2","surface-container-low":"#1a1b21","primary":"#ffffff","inverse-primary":"#5b5e69","on-error":"#690005","secondary-fixed-dim":"#a7cdd8","surface-container-highest":"#34343a","surface":"#121318","on-secondary-fixed":"#001f26","surface-container-lowest":"#0d0e13","tertiary-fixed":"#f2e0cb","error-container":"#93000a"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-lg":"1.25rem","gutter":"1rem","space-xs":"0.25rem","gutter-desktop":"1.5rem","margin":"1rem","space-xl":"2rem","space-sm":"0.5rem","space-md":"0.875rem","margin-desktop":"2rem"},"fontFamily":{"body-sm":["Inter"],"headline-xl":["Newsreader"],"label-md":["Inter"],"headline-lg-mobile":["Newsreader"],"body-lg":["Inter"],"body-narrative":["Inter"],"label-sm":["Inter"],"headline-lg":["Newsreader"],"headline-md":["Newsreader"]},"fontSize":{"body-sm":["0.875rem",{"lineHeight":"1.4rem","fontWeight":"400"}],"headline-xl":["3rem",{"lineHeight":"3.5rem","letterSpacing":"-0.015em","fontWeight":"400"}],"label-md":["0.8125rem",{"lineHeight":"1rem","fontWeight":"500"}],"headline-lg-mobile":["1.5rem",{"lineHeight":"2rem","fontWeight":"400"}],"body-lg":["1rem",{"lineHeight":"1.6rem","fontWeight":"400"}],"body-narrative":["0.9375rem",{"lineHeight":"1.6rem","fontWeight":"400"}],"label-sm":["0.75rem",{"lineHeight":"0.95rem","fontWeight":"500"}],"headline-lg":["2rem",{"lineHeight":"2.5rem","fontWeight":"400"}],"headline-md":["1.25rem",{"lineHeight":"1.75rem","fontWeight":"500"}]}}}};</script></head><body class="bg-surface-container-lowest text-on-surface font-body-sm antialiased selection:bg-secondary-container selection:text-secondary-fixed"><header class="fixed top-0 left-0 right-0 h-14 z-50 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/30"><div class="w-full h-14 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><button class="p-space-xs text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[20px]">menu</span></button><div class="flex items-center gap-space-sm pl-space-xs"><span class="text-[17px] font-semibold tracking-[0.08em] text-primary uppercase" style="font-family: 'Fraunces', serif;">TALEWEAVER</span></div></div><div class="flex items-center gap-space-md"><button class="p-space-xs text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[19px]">notifications</span></button><div class="flex items-center gap-space-xs pl-space-xs cursor-pointer group"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDrRhCNwSksJW_hUZPeyoi98NHxMPqaO4LqAR1VwtHOUnaEFDSs4UBh5Ibd9io_YpeTVtgIRxJIllNttt2dr9h4Ycmyiflh9vMu8qA62E96cdsYbDtzPLMzvj2J780JsfRGz9kC98npQkbRydEfiFQ--nznyGGnWW4VFXc6mTQbZdcsZNzHvcIoUNMy74jdneANH9_lZK2W8wpkVRuNpq3_mUmVIfQxhR_ty3TmNZA"/><span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-on-surface transition-colors">expand_more</span></div></div></div></header><aside class="fixed left-0 top-14 bottom-0 w-[220px] z-40 bg-surface-container-lowest border-r border-outline-variant/30 flex flex-col justify-between py-space-md"><div class="flex flex-col gap-space-xs px-space-xs"><nav class="flex flex-col gap-[2px]" data-active-classes="text-primary bg-surface-container-low border-r-2 border-secondary font-medium"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all font-label-md text-label-md" data-path="home" href="#"><span class="material-symbols-outlined text-[18px]">home</span><span>Home</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all font-label-md text-label-md" data-path="chats" href="#"><span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span><span>Chats</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all font-label-md text-label-md" data-path="create-character" href="#"><span class="material-symbols-outlined text-[18px]">edit_square</span><span>Create character</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all font-label-md text-label-md" data-path="personas" href="#"><span class="material-symbols-outlined text-[18px]">badge</span><span>Personas</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all font-label-md text-label-md" data-path="favorites" href="#"><span class="material-symbols-outlined text-[18px]">bookmark_border</span><span>Favorites</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all font-label-md text-label-md" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all font-label-md text-label-md" data-path="help" href="#"><span class="material-symbols-outlined text-[18px]">help_outline</span><span>Help</span></a></nav></div><div class="px-space-md pt-space-md border-t border-outline-variant/20 flex flex-col gap-space-xs"><div class="flex flex-wrap gap-x-space-sm gap-y-space-xs text-[11px] font-label-sm text-on-surface-variant"><a class="hover:text-on-surface transition-colors" href="#">Terms</a><a class="hover:text-on-surface transition-colors" href="#">Privacy</a><a class="hover:text-on-surface transition-colors" href="#">Guidelines</a><a class="hover:text-on-surface transition-colors" href="#">Support</a></div><span class="text-[10px] text-outline font-label-sm tracking-wider uppercase pt-space-xs">v1.4.2</span></div></aside><div class="pl-[220px]"><main class="relative pt-14 min-h-screen bg-surface-container-lowest w-full px-gutter-desktop"><div class="flex flex-col w-full">
+<!-- Inner Page Shell: Max-w bounded canvas adhering to literary atelier aesthetic -->
+<div class="max-w-[1120px] w-full mx-auto pb-16 flex flex-col gap-10">
+<!-- 1. Top Navigation / Back Breadcrumb -->
+<div class="pt-6">
+<a class="inline-flex items-center gap-space-sm text-on-surface-variant hover:text-primary transition-colors duration-150 font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-primary transition-colors">arrow_back</span>
+<span>Back to explore</span>
+</a>
+</div>
+<!-- 2. Main Character Profile Card Container -->
+<div class="bg-surface-container-lowest rounded-xl p-6 lg:p-8 flex flex-col lg:flex-row gap-8 lg:gap-10 shadow-sm relative overflow-hidden">
+<!-- Subtle top inner accent highlight -->
+<div class="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-outline-variant/40 to-transparent pointer-events-none"></div>
+<!-- Left Column: Portrait & Visual Anchor -->
+<div class="w-full lg:w-[400px] flex-shrink-0 flex flex-col gap-3">
+<div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-surface-container-low group">
+<!-- Background Character Portrait -->
+<img class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]" data-alt="Epic cinematic portrait of Captain Vaelen, a seasoned fantasy airship captain standing upon the rain-slicked polished deck of a Victorian steampunk galleon navigating severe turbulent storm clouds with crackling lightning. He wears a heavy weather-worn dark leather greatcoat, a broad-brimmed captain hat, holding a brass sextant. Somber, grounded, hyper-detailed literary illustration with deep matte charcoal tones, muted amber lantern reflections, and cool slate skies." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1OsP5TA42IjHcmxwGioy8-8-6wnAMaxK9le1RWiETaA2WJGPCZz3lZM3PeZv0daxNMCv-c3IZsYiCXxrDQCzKWThU9vinTBuhSJM-sgN18CO0JSsM4C22YBfvgqTFCHc8vAVp3e75R6QMguO5tnuPnvWqQso-DUx1ioTw1HXe0l2QMavdWJyl8oq8GmJQQ02jNfwcOZ49GKrxkLW-mgUTdn0Q45bW-oEAkFDPz4w"/>
+<!-- Atmospheric lighting overlay gradient -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/20 to-transparent opacity-80 pointer-events-none"></div>
+<!-- Discrete Status Badge -->
+<div class="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-lowest/85 backdrop-blur-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider text-[11px]">SFW Curated</span>
+</div>
+<!-- Bottom Ambient Caption Inside Card -->
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm px-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">sailing</span>
+<span>Skyship Astraea</span>
+</span>
+<span class="tracking-wide">Arch-04</span>
+</div>
+</div>
+<!-- Quick Lore Fragment under Portrait -->
+<div class="bg-surface-container-low/70 rounded-lg p-3.5 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-outline">Affiliation</span>
+<span class="font-body-sm text-on-surface font-medium">Free Skies Fleet</span>
+</div>
+<div class="h-6 w-[1px] bg-outline-variant/30"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-outline">Vessel Class</span>
+<span class="font-body-sm text-on-surface font-medium">Galleon Clipper</span>
+</div>
+<div class="h-6 w-[1px] bg-outline-variant/30"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-outline">Tone</span>
+<span class="font-body-sm text-on-surface font-medium">Grounded / Stoic</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Narrative Details & Actions -->
+<div class="flex-1 flex flex-col justify-between min-w-0">
+<div>
+<!-- Title & Creator Metabar -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-baseline justify-between gap-4">
+<h1 class="text-primary font-headline-xl text-[38px] leading-tight tracking-normal" style="font-family: 'Fraunces', serif;">
+                Captain Vaelen
+              </h1>
+<span class="text-outline font-label-sm text-[11px] tracking-widest uppercase">Verified Entry</span>
+</div>
+<!-- Creator & Timestamp Details -->
+<div class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="text-primary font-medium">@aurora_scribe</span>
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-outline-variant">•</span>
+<span>Updated 3 days ago</span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-surface-variant/80">Original Codex</span>
+</div>
+</div>
+<!-- Thematic Tags -->
+<div class="flex flex-wrap gap-1.5 mt-4">
+<span class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors cursor-default">Fantasy</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors cursor-default">Adventure</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors cursor-default">Mentor</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors cursor-default">Steampunk</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors cursor-default">Sky-Pirate</span>
+</div>
+<!-- Metadata Telemetry Bar -->
+<div class="flex flex-wrap items-center gap-x-6 gap-y-2 mt-5 py-3 px-4 rounded-lg bg-surface-container-low/60 text-on-surface-variant font-label-md text-label-md">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[17px] text-on-surface-variant">forum</span>
+<span class="font-medium text-primary">12,410</span>
+<span class="text-on-surface-variant text-[12px]">chats</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[17px] text-secondary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-medium text-primary">3,208</span>
+<span class="text-on-surface-variant text-[12px]">likes</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px] text-on-surface-variant">language</span>
+<span class="text-on-surface">English</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px] text-on-surface-variant">lock</span>
+<span class="text-on-surface">SFW Guaranteed</span>
+</div>
+</div>
+<!-- Interactive Action Controls -->
+<div class="flex items-center gap-3 mt-6">
+<button class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg bg-primary text-on-primary font-label-md font-semibold text-[14px] hover:bg-white hover:shadow-[0_0_16px_rgba(205,243,255,0.2)] active:scale-[0.99] transition-all duration-150 group" type="button">
+<span class="material-symbols-outlined text-[18px] group-hover:scale-105 transition-transform">chat_bubble</span>
+<span>Start chat</span>
+</button>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-surface-container-low text-on-surface hover:text-primary hover:bg-surface-container transition-all duration-150 font-label-md text-label-md" id="fav-btn" onclick="toggleFav(this)" type="button">
+<span class="material-symbols-outlined text-[18px] transition-transform active:scale-125" id="fav-icon">favorite_border</span>
+<span id="fav-text">Favorite</span>
+</button>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-surface-container-low text-on-surface hover:text-primary hover:bg-surface-container transition-all duration-150 font-label-md text-label-md" onclick="navigator.clipboard?.writeText(window.location.href); alert('Character log link copied to clipboard.');" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Share</span>
+</button>
+<div class="relative ml-auto">
+<button class="p-3 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+</div>
+<!-- Subtle Separator -->
+<div class="w-full h-[1px] bg-outline-variant/30 my-6"></div>
+<!-- Narrative Persona Codex -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-secondary">psychology</span>
+<span class="font-body-sm font-semibold uppercase tracking-wider text-[11px] text-outline">Persona Codex</span>
+</div>
+<p class="font-body-narrative text-body-narrative text-on-surface leading-relaxed">
+              Captain of the legendary skyship <span class="text-primary font-medium">Astraea</span>. Weathered, fiercely loyal to his crew, and guided by a rigid code of skyfarer honor. Speaks with quiet gravity and dry humor. Holds deep knowledge of forbidden cloud trenches, celestial glyphs, and forgotten aerial ruins.
+            </p>
+</div>
+<!-- Opening Scene Codex Block -->
+<div class="flex flex-col gap-2 mt-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-secondary">menu_book</span>
+<span class="font-body-sm font-semibold uppercase tracking-wider text-[11px] text-outline">Opening Scene</span>
+</div>
+<div class="bg-surface-container-low/50 rounded-lg p-4 pl-5 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary/60"></div>
+<p class="font-body-narrative text-body-narrative italic text-on-surface/90 leading-relaxed font-normal">
+                “The scent of ozone and cured leather clings to the deck of the Astraea. Captain Vaelen adjusts his brass chronometer against the gale, eyes fixed on the storm wall brewing over the Azure Trench. 'If you're stepping aboard my vessel, scholar, you hold the guide ropes and you don't ask about the cargo until we clear the reef.'”
+              </p>
+</div>
+</div>
+</div>
+<!-- SFW Fiction Disclaimer Line -->
+<div class="mt-6 pt-4 flex items-center gap-2 text-outline font-label-sm text-[11px]">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span>Everything here is fiction. Character AI responses are simulated and follow strict literary safety standards.</span>
+</div>
+</div>
+</div>
+<!-- 3. 'More Like This' Recommendation Matrix -->
+<div class="flex flex-col gap-4 mt-2">
+<div class="flex items-end justify-between">
+<div>
+<h2 class="font-body-lg font-semibold text-[20px] text-primary tracking-tight">More like this</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Characters with similar themes, tone, and storytelling depth</p>
+</div>
+<a class="font-label-md text-label-md text-secondary hover:text-secondary-fixed transition-colors flex items-center gap-1" href="#">
+<span>View all related</span>
+<span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</a>
+</div>
+<!-- 5-Card Responsive Mosaic Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
+<!-- Card 1: Sister Alyssa -->
+<div class="bg-surface-container-lowest rounded-lg p-3.5 flex flex-col justify-between hover:bg-surface-container-low transition-all duration-200 group cursor-pointer">
+<div class="flex flex-col gap-3">
+<div class="w-full aspect-[4/3] rounded bg-surface-container overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Quiet cloistered young female scholar-mage in dark indigo cowl reading dusty illuminated tomes in an ancient stone scriptorium. Candles casting gentle warmth against cold obsidian library architecture, safe literary fantasy illustration." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGnhzuFqsKNhqKqkM5vG2w_8e1di5yowH52PP8Sfh6JZ648Oe2bWVM6H2FV_alSIoVv6ipxyNOmqKweGo2LmKjsDqS4XxooG-lTKIJsAxeN7TMWcdUYRi77LNoiREf0fYWwUZ-HZRmRseEs6JMBur5nKYEGbBWeX1SuDM1KGswiut2WkKmMxieC1euyKxjLIeHdRq_R7jwsynWsjXVbO7yrOvqGes5dAxFF6tqpN0"/>
+<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-[10px] text-on-surface">Mage</span>
+</div>
+<div>
+<h3 class="font-body-sm font-semibold text-primary group-hover:text-secondary transition-colors">Sister Alyssa</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">@parchment</span>
+<p class="font-body-sm text-on-surface-variant/90 text-[12px] line-clamp-2 mt-1.5">Sleepy librarian-mage who speaks in forgotten dialects and decodes forgotten codices.</p>
+</div>
+</div>
+<div class="mt-3 pt-2.5 flex items-center justify-between text-outline font-label-sm text-[11px]">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">chat_bubble</span>
+<span>9.8k</span>
+</span>
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[13px]">favorite</span>
+<span>2.1k</span>
+</span>
+</div>
+</div>
+<!-- Card 2: Sir Gareth of Oakhaven -->
+<div class="bg-surface-container-lowest rounded-lg p-3.5 flex flex-col justify-between hover:bg-surface-container-low transition-all duration-200 group cursor-pointer">
+<div class="flex flex-col gap-3">
+<div class="w-full aspect-[4/3] rounded bg-surface-container overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Stoic noble knight in matte steel plate armor standing vigil on a misty autumn mountain pass, heavy dark woolen cloak draped over one shoulder, somber quiet dignity, painted fantasy concept art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwmXGLONUKK9KK6lG1rZhloeyH7lqfpvLeBfsXre82lK2uSCmColcLPTBBoufUEhZt4y4V3q1YPHN6mEnpEN1Fi3S1TYDd1HHtKKoLg9qBo1VDSXNL3lQ7LpsatihmVsbc4JFqdX6AqF1bGvEfLcwIr_p6YxM-FYSyFS_dSpwOJtOBRtTDptgWxkmTd_yac_Hfj3kIrQey-Am1bXJyEnL4cyq_vvxUN3NIC5b0-rw"/>
+<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-[10px] text-on-surface">Knight</span>
+</div>
+<div>
+<h3 class="font-body-sm font-semibold text-primary group-hover:text-secondary transition-colors">Sir Gareth</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">@ironshield</span>
+<p class="font-body-sm text-on-surface-variant/90 text-[12px] line-clamp-2 mt-1.5">Stoic sworn paladin bound by an unbroken oath to safeguard forgotten roads.</p>
+</div>
+</div>
+<div class="mt-3 pt-2.5 flex items-center justify-between text-outline font-label-sm text-[11px]">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">chat_bubble</span>
+<span>8.7k</span>
+</span>
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[13px]">favorite</span>
+<span>1.8k</span>
+</span>
+</div>
+</div>
+<!-- Card 3: Julian de Vance -->
+<div class="bg-surface-container-lowest rounded-lg p-3.5 flex flex-col justify-between hover:bg-surface-container-low transition-all duration-200 group cursor-pointer">
+<div class="flex flex-col gap-3">
+<div class="w-full aspect-[4/3] rounded bg-surface-container overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="An eccentric aristocratic scholar in late Victorian tweed suit examining an intricate brass astrolabe in a rain-drenched subterranean ruin filled with glowing mechanical clocks, painterly atmospheric mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVbpbCIUrmu_HDiayiou1CWtTzYxA6QmoAyfXMT22xqk8fsi27pEub97wNSt1w6UUFjOrANuj7353bPX_8FlXCGxzvmLR3fN8Ifx46x_KCKeoYezyhRAd8WenYW9E9NyT0aieHoZ31uiykxJep3IrH8BwWCkjPfP4ZEQSvXnPBNu60VCfkACIOXBeHwpqsjhXLu7IiWmy_hO6H2MQvXje4hzXSGl1Sy1LVAvO-NF8"/>
+<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-[10px] text-on-surface">Scholar</span>
+</div>
+<div>
+<h3 class="font-body-sm font-semibold text-primary group-hover:text-secondary transition-colors">Julian de Vance</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">@chronos</span>
+<p class="font-body-sm text-on-surface-variant/90 text-[12px] line-clamp-2 mt-1.5">Time-traveling historian stranded in the lower arches, documenting lost timelines.</p>
+</div>
+</div>
+<div class="mt-3 pt-2.5 flex items-center justify-between text-outline font-label-sm text-[11px]">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">chat_bubble</span>
+<span>7.2k</span>
+</span>
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[13px]">favorite</span>
+<span>1.5k</span>
+</span>
+</div>
+</div>
+<!-- Card 4: Kestrel the Courier -->
+<div class="bg-surface-container-lowest rounded-lg p-3.5 flex flex-col justify-between hover:bg-surface-container-low transition-all duration-200 group cursor-pointer">
+<div class="flex flex-col gap-3">
+<div class="w-full aspect-[4/3] rounded bg-surface-container overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Nimble young wind-runner messenger in leather flight vest and goggles perched on the precipice of a high cliff overlooking endless cloud rivers at dawn, fantasy sky-courier illustration." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDHv9PBj57LCjjW-xYNZTY_P1KNE4GO2hC_P9FZbQnkjpfUrKjb9wSKUsT9L2beBeynriH-OTjNvacHRFhqiG19FogRW0Dhgb16FYsdw1-x6XV6_pkmnL5ReQDrYlZJZmVi6GONYMUgeSMeu6lm4OWKlTQ3760j_ALipIEvkqQvw_GJIrGEpIOumoApHdXhoRq5Y5qBX9axG5g8-SLggktIHZDrXxuC51T0NkCsTU"/>
+<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-[10px] text-on-surface">Courier</span>
+</div>
+<div>
+<h3 class="font-body-sm font-semibold text-primary group-hover:text-secondary transition-colors">Kestrel the Courier</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">@kestrel</span>
+<p class="font-body-sm text-on-surface-variant/90 text-[12px] line-clamp-2 mt-1.5">Cross-realm letter carrier who braves the treacherous slipstream winds.</p>
+</div>
+</div>
+<div class="mt-3 pt-2.5 flex items-center justify-between text-outline font-label-sm text-[11px]">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">chat_bubble</span>
+<span>5.9k</span>
+</span>
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[13px]">favorite</span>
+<span>1.2k</span>
+</span>
+</div>
+</div>
+<!-- Card 5: Master Torren -->
+<div class="bg-surface-container-lowest rounded-lg p-3.5 flex flex-col justify-between hover:bg-surface-container-low transition-all duration-200 group cursor-pointer">
+<div class="flex flex-col gap-3">
+<div class="w-full aspect-[4/3] rounded bg-surface-container overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Gruff bearded mountain blacksmith in leather apron inspecting a glowing celestial navigation compass in a stone forge, subtle glowing embers, dark low-key atmospheric fantasy lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmUTJhQjKfPuKbkI6aOZlq400xEBJH19_Mc2y2_yYYQhkHZxQV38UnDeZm-F3QimE1l7Ntnd875K2p4vK0_ZuRU0tuMA4vapLytSDPYATezevK0RCEXTYRuFZVGllyoJ9H1JgsIrbnV8ganS_9UbVu_7qoRnlolm1JdQ88ji-K-kiaWB61PDfPAJxU6WaiV1hXTi4dSQKHirNAcXkrIYR_LkCJYRz6OVdNgw11Uhg"/>
+<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-[10px] text-on-surface">Mentor</span>
+</div>
+<div>
+<h3 class="font-body-sm font-semibold text-primary group-hover:text-secondary transition-colors">Master Torren</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">@arcane_smith</span>
+<p class="font-body-sm text-on-surface-variant/90 text-[12px] line-clamp-2 mt-1.5">Master armorer who forges cold-iron compasses and skyfarer navigational arrays.</p>
+</div>
+</div>
+<div class="mt-3 pt-2.5 flex items-center justify-between text-outline font-label-sm text-[11px]">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">chat_bubble</span>
+<span>6.5k</span>
+</span>
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[13px]">favorite</span>
+<span>1.4k</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function toggleFav(btn) {
+    const icon = document.getElementById('fav-icon');
+    const text = document.getElementById('fav-text');
+    const isFavorited = icon.innerText === 'favorite';
+    
+    if (isFavorited) {
+      icon.innerText = 'favorite_border';
+      icon.style.fontVariationSettings = "'FILL' 0";
+      icon.classList.remove('text-secondary');
+      text.innerText = 'Favorite';
+    } else {
+      icon.innerText = 'favorite';
+      icon.style.fontVariationSettings = "'FILL' 1";
+      icon.classList.add('text-secondary');
+      text.innerText = 'Favorited';
+    }
+  }
+</script></main></div></body></html>
