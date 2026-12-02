@@ -12,7 +12,7 @@
 | P6 | Colab gateway (4 cells) | done |
 | P7 | End-to-end on base model, v1 sign-off | done |
 | P8 | Hardening and moderation | done |
-| P9 | v2: jobs table and worker | todo |
+| P9 | v2: jobs table and worker | built, unverified on Colab |
 | P10 | v2: TTS | todo |
 | P11 | v2: voices per character, v2 sign-off | todo |
 | P12 | v3: image endpoint and GPU lock | todo |
@@ -45,6 +45,12 @@
 - Any code can open the sign-in modal by dispatching `document.dispatchEvent(new CustomEvent('rpb:auth-required'))`. Candidate user: P11 hardening, on `Unauthorized` errors.
 - Storage provider: first path segment is the bucket, the rest is the key, and the first key folder must be the signed-in user's id. `getUrl` returns the PUBLIC URL form, so only public buckets work with it (`avatars`). Later private buckets (`images`, `audio`) need signed URLs from their own phases.
 - MANUAL STEPS: run `supabase/006_storage.sql` in the Supabase SQL editor AFTER `001` and `002`. In Auth settings choose whether email confirmation is on (the UI supports both).
+- P9 amendment: added `gateway/tests/test_gateway.py` and P9 gateway/SQL/notebook files to P9's `owns` list in `architecture.json`.
+- Gateway wire format for P10: `POST /v1/chat/completions`, OpenAI-compatible, `Authorization: Bearer <Supabase access token>`, JSON body `{ model, messages, temperature, top_p, max_tokens, stream, stop }`. Errors are `{ error: { code, message } }` with codes `unauthorized` 401, `auth_unavailable` 503, `rate_limited` 429 (`Retry-After`), `busy` 429, `bad_request` 400, `model_not_loaded` 400, `blocked` 400, `too_large` 413, `overloaded` 503, `engine_down` 503, `upstream_error` 502, `internal` 500. Streaming errors arrive as an SSE error frame with the same shape, then `[DONE]`. `GET /health` is unauthenticated and returns `{ ok, service, models, capabilities, streaming, busy, queued }`. Use `stream:false` when `health.streaming` is false.
+- P10 MUST send the header `ngrok-skip-browser-warning: 1` on every gateway request (ngrok free shows an HTML interstitial to browsers otherwise); the gateway's CORS already allows it.
+- Plugin contract for P11, P12, P13, P15: `gateway/plugins/<name>.py` exports `register(app, ctx) -> dict` of capabilities or `None`; use `ctx.require_user` for auth, `ctx.gpu.acquire(kind, priority)` for GPU work (text 0, later plugins higher numbers), `ctx.limits` and `ctx.http` for shared helpers. P11 registers input and output filters with `ctx.add_input_filter` and `ctx.add_output_filter`; filters are read at request time.
+- MODEL SWITCH: the served alias comes from `MODEL_ALIAS` and `MODEL_FILE` in notebook cell 1; the frontend config `LLM_MODEL` must match the alias or the gateway answers 400 `model_not_loaded`.
+- MANUAL STEPS: (1) run `supabase/003_backend_config.sql` in the Supabase SQL editor; (2) push `gateway/` to the GitHub repo; (3) in Colab Secrets add `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY` (service or secret key, never in the repo), `NGROK_AUTHTOKEN`, optional `NGROK_DOMAIN`, `HF_TOKEN`, `GITHUB_TOKEN` (private repo); (4) fill `REPO_URL`, `MODEL_REPO`, `MODEL_FILE` and `ALLOWED_ORIGINS` at the top of cell 1; (5) run cells 1 to 4 on a T4 runtime; (6) smoke test: `GET <url>/health`, then a POST with a real access token copied from a signed-in browser session. Until this is done P9 is `'built, unverified on Colab'`.
 - Card macros decision: character card text may contain `{{char}}` and `{{user}}`, resolved at prompt and render time.
 - Page contract: `js/pages/<name>.js` default-exports `async render(ctx) -> Node`; optional exports `styles[]` and `title`; routing is by filename convention; page-specific CSS goes in `css/pages/<name>.css` and is declared through the page's `styles` export.
 - The `routes` slot is not implemented in v1; routing uses filename convention in `js/router.js`.
@@ -70,6 +76,7 @@
 - P6 assumptions: chat title is auto-set from the first user message when still `"New chat"`; no message previews in the chat list (avoids N+1 reads); rolling summary is shown read-only in a collapsed `<details>` block; `"Roleplay Box"` wordmark is kept beside the `favicon.png` logo image; visual browser check skipped in CLI-only environment.
 - P7 assumptions: `SUPABASE_JS_URL` pinned to `@supabase/supabase-js@2.45.4/+esm`; `DB_PROVIDER` remains `"local"` and `SUPABASE_URL`/`SUPABASE_ANON_KEY` remain empty in `js/config.js` until manual Supabase setup; SQL files verified by static inspection only (not executed in CLI).
 - P8 assumptions: `local-user` id from `local/auth.js` is treated as signed-out guest alongside `guest: true` and `id: null`; `register()` awaits `db.auth.onAuthChange(...)` so both sync (local) and async (Supabase) providers work uniformly; visual browser check skipped in CLI-only environment.
+- P9 assumptions: `gateway/requirements.txt` uses the exact suggested pins (`fastapi==0.115.6`, `uvicorn==0.34.0`, `httpx==0.28.1`, `huggingface_hub==0.27.0`, `pyngrok==7.2.2`); gateway verified locally via `unittest` + `MockTransport` while Colab T4 execution remains unverified until manual steps run.
 
 ## Known Issues / Lessons
 - None yet.
@@ -92,3 +99,6 @@
 - Social login.
 - Profile editing (display name).
 - Avatar cache busting: avatars sit at a fixed path and cache for up to 5 minutes after replacement.
+- Cloudflare named tunnel (needs a domain) as a stable alternative.
+- Second llama-server for a second served model.
+- Drive cache of the model file.
