@@ -1,0 +1,60 @@
+/* Role: Styles for the Character detail page hero, avatar, and narrative sections. */
+/* Inputs: CSS variables from css/tokens.css and --hue custom property on initials. */
+/* Output: Responsive detail header, large avatar/initials, and readable dialogue formatting. */
+/* Threats: Horizontal overflow in preformatted dialogue, cramped layout at 375px. */
+/* Stack: CSS3, css/tokens.css */
+
+.char-detail__back {
+  align-self: flex-start;
+}
+
+.char-detail__hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.char-detail__avatar,
+.char-detail__initials {
+  width: 6rem;
+  height: 6rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+}
+
+.char-detail__avatar {
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+.char-detail__initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--text);
+  background: hsl(var(--hue, 210) 28% 20%);
+}
+
+.char-detail__greeting {
+  font-style: italic;
+  color: var(--text);
+}
+
+.char-detail__dialogue {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+@media (min-width: 45rem) {
+  .char-detail__hero {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}

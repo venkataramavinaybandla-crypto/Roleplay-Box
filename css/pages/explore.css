@@ -1,0 +1,63 @@
+/* Role: Styles for the Explore page search controls, tag filter chips, and loading skeletons. */
+/* Inputs: CSS variables from css/tokens.css. */
+/* Output: Responsive filter bar, toggleable chip states, and skeleton card styles. */
+/* Threats: Overflowing tag strips on 375px screens, unclear pressed state on tag chips. */
+/* Stack: CSS3, css/tokens.css */
+
+.explore-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.explore-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.explore-tags:empty {
+  display: none;
+}
+
+.explore-chip {
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.explore-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.explore-chip[aria-pressed="true"] {
+  background: var(--surface-2);
+  border-color: var(--accent-halo);
+  color: var(--text);
+}
+
+.explore-skeleton {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.explore-skeleton__avatar {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.explore-skeleton__title {
+  width: 8rem;
+  height: 1.125rem;
+}
+
+.explore-skeleton__line {
+  width: 100%;
+  height: 2rem;
+}
