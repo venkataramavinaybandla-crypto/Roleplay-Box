@@ -11,7 +11,7 @@
 | P5 | Supabase db, auth, storage | done |
 | P6 | Colab gateway (4 cells) | done |
 | P7 | End-to-end on base model, v1 sign-off | done |
-| P8 | Hardening and moderation | todo |
+| P8 | Hardening and moderation | done |
 | P9 | v2: jobs table and worker | todo |
 | P10 | v2: TTS | todo |
 | P11 | v2: voices per character, v2 sign-off | todo |
@@ -39,6 +39,12 @@
 - KNOWN LIMITATION: RLS exposes every column, including `persona` and `example_dialogue`, of PUBLIC cards to any API reader; P3's owner-only persona display is UI-level only.
 - P8 needs a storage migration (bucket `'avatars'` plus policies): amend P8 to own `supabase/006_storage.sql`.
 - MANUAL STEPS: run `supabase/001_core.sql` then `002_policies.sql` in the Supabase SQL editor, then `rls_check.sql` (expect the notice `RLS CHECK PASSED`); then fill `SUPABASE_URL` and `SUPABASE_ANON_KEY` in `js/config.js` and flip `DB_PROVIDER` to `'supabase'` (value flip, log it).
+- P8 amendment: added `supabase/006_storage.sql`, `css/components/authModal.css`, `tests/auth.test.mjs`, and P8 auth/storage files to P8's `owns` list in `architecture.json`.
+- Config flip: `FEATURES` in `js/config.js` flipped from `[]` to `["auth"]`.
+- Auth is the feature `'auth'` (`FEATURES = ['auth']`, `header.actions` slot). Any user-id change reloads the page so no private data survives an account switch.
+- Any code can open the sign-in modal by dispatching `document.dispatchEvent(new CustomEvent('rpb:auth-required'))`. Candidate user: P11 hardening, on `Unauthorized` errors.
+- Storage provider: first path segment is the bucket, the rest is the key, and the first key folder must be the signed-in user's id. `getUrl` returns the PUBLIC URL form, so only public buckets work with it (`avatars`). Later private buckets (`images`, `audio`) need signed URLs from their own phases.
+- MANUAL STEPS: run `supabase/006_storage.sql` in the Supabase SQL editor AFTER `001` and `002`. In Auth settings choose whether email confirmation is on (the UI supports both).
 - Card macros decision: character card text may contain `{{char}}` and `{{user}}`, resolved at prompt and render time.
 - Page contract: `js/pages/<name>.js` default-exports `async render(ctx) -> Node`; optional exports `styles[]` and `title`; routing is by filename convention; page-specific CSS goes in `css/pages/<name>.css` and is declared through the page's `styles` export.
 - The `routes` slot is not implemented in v1; routing uses filename convention in `js/router.js`.
@@ -63,6 +69,7 @@
 - P5 assumptions: when a chat's character was deleted, `chatPipeline` falls back to `{ name: "Character", persona: "" }`; `buildSummaryRequest` caps a single oversized first message to `maxTranscriptChars` so at least one message is summarized; `stripThinking()` matches `<think>` and `</think>` case-insensitively.
 - P6 assumptions: chat title is auto-set from the first user message when still `"New chat"`; no message previews in the chat list (avoids N+1 reads); rolling summary is shown read-only in a collapsed `<details>` block; `"Roleplay Box"` wordmark is kept beside the `favicon.png` logo image; visual browser check skipped in CLI-only environment.
 - P7 assumptions: `SUPABASE_JS_URL` pinned to `@supabase/supabase-js@2.45.4/+esm`; `DB_PROVIDER` remains `"local"` and `SUPABASE_URL`/`SUPABASE_ANON_KEY` remain empty in `js/config.js` until manual Supabase setup; SQL files verified by static inspection only (not executed in CLI).
+- P8 assumptions: `local-user` id from `local/auth.js` is treated as signed-out guest alongside `guest: true` and `id: null`; `register()` awaits `db.auth.onAuthChange(...)` so both sync (local) and async (Supabase) providers work uniformly; visual browser check skipped in CLI-only environment.
 
 ## Known Issues / Lessons
 - None yet.
@@ -81,3 +88,7 @@
 - Manual memory notes panel (read by the pipeline, never written in v1).
 - Seed public cards on Supabase (needs a real owner user).
 - Pagination beyond 500 characters and 1000 messages.
+- Forgot-password flow.
+- Social login.
+- Profile editing (display name).
+- Avatar cache busting: avatars sit at a fixed path and cache for up to 5 minutes after replacement.

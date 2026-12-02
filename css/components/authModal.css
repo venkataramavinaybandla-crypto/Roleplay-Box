@@ -1,0 +1,96 @@
+/* Role: Styles for the auth modal form, segmented mode toggle, and header account menu. */
+/* Inputs: CSS variables from css/tokens.css and --hue custom property on account initials. */
+/* Output: Accessible auth form, avatar trigger button, and responsive popover menu styles. */
+/* Threats: Off-screen popover on 375px screens, invisible focus rings, z-index collisions. */
+/* Stack: CSS3, css/tokens.css */
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.auth-tab {
+  width: 100%;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.auth-tab[aria-pressed="true"] {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.auth-pwd-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.auth-pwd-row .input {
+  flex: 1;
+}
+
+.auth-submit {
+  width: 100%;
+}
+
+.auth-note {
+  text-align: center;
+}
+
+.auth-menu-wrap {
+  position: relative;
+}
+
+.auth-avatar-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  background: hsl(var(--hue, 210) 28% 20%);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.auth-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--space-2));
+  z-index: var(--z-drawer);
+  min-width: 12.5rem;
+  max-width: calc(100vw - var(--space-8));
+  padding: var(--space-3);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.auth-menu[hidden] {
+  display: none;
+}
+
+.auth-menu__who {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.auth-menu__item {
+  justify-content: flex-start;
+  width: 100%;
+}
