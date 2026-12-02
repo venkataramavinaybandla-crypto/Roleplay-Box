@@ -10,7 +10,7 @@
 | P4 | Context builder and memory | done |
 | P5 | Supabase db, auth, storage | done |
 | P6 | Colab gateway (4 cells) | done |
-| P7 | End-to-end on base model, v1 sign-off | todo |
+| P7 | End-to-end on base model, v1 sign-off | done |
 | P8 | Hardening and moderation | todo |
 | P9 | v2: jobs table and worker | todo |
 | P10 | v2: TTS | todo |
@@ -32,6 +32,13 @@
 - P6 amendment: added `css/pages/chat.css`, `css/pages/chats.css`, `css/components/messageBubble.css`, `css/components/branding.css`, `tests/chat.test.mjs` and P6 chat UI files to P6's `owns` list in `architecture.json`.
 - BRANDING: P6 patched P2-owned `index.html` and `js/components/header.js` at the user's request (favicon links and brand mark only); `favicon.png` lives in the project root (`1254x1254` PNG); the old CSS-drawn mark rules in `components.css` are now unused.
 - `message.actions` slot context = `{ message, role, chat }`; `chat.toolbar` slot context = `{ chat, card }`; bubbles render the built-in actions, then the slot.
+- P7 amendment: added `supabase/rls_check.sql`, `tests/supabaseDb.test.mjs`, and P7 Supabase SQL/adapter files to P7's `owns` list in `architecture.json`.
+- `db.auth.getUser()` never returns null: signed-out gives `{ id: null, email: '', display_name: 'Guest', guest: true }`. `signUp` returns the user, plus `needsConfirmation: true` when email confirmation is on.
+- Auth uses the PKCE flow (hash router safe). MANUAL STEP: in the Supabase dashboard Auth, URL Configuration, set the Site URL and add the local and deployed URLs to Redirect URLs.
+- `chats.character_id` is `ON DELETE SET NULL`; `characters.get(null)` throws `not_found` without a request (P6 already falls back to a minimal card).
+- KNOWN LIMITATION: RLS exposes every column, including `persona` and `example_dialogue`, of PUBLIC cards to any API reader; P3's owner-only persona display is UI-level only.
+- P8 needs a storage migration (bucket `'avatars'` plus policies): amend P8 to own `supabase/006_storage.sql`.
+- MANUAL STEPS: run `supabase/001_core.sql` then `002_policies.sql` in the Supabase SQL editor, then `rls_check.sql` (expect the notice `RLS CHECK PASSED`); then fill `SUPABASE_URL` and `SUPABASE_ANON_KEY` in `js/config.js` and flip `DB_PROVIDER` to `'supabase'` (value flip, log it).
 - Card macros decision: character card text may contain `{{char}}` and `{{user}}`, resolved at prompt and render time.
 - Page contract: `js/pages/<name>.js` default-exports `async render(ctx) -> Node`; optional exports `styles[]` and `title`; routing is by filename convention; page-specific CSS goes in `css/pages/<name>.css` and is declared through the page's `styles` export.
 - The `routes` slot is not implemented in v1; routing uses filename convention in `js/router.js`.
@@ -55,6 +62,7 @@
 - P4 assumptions: in-app navigation away from a dirty editor form is NOT blocked because `js/router.js` has no navigation guard (`beforeunload` handles tab close/reload); `avatarPathFor` sanitizes non-alphanumeric card IDs to `"c"` as a defensive fallback; visual browser check skipped in CLI-only environment.
 - P5 assumptions: when a chat's character was deleted, `chatPipeline` falls back to `{ name: "Character", persona: "" }`; `buildSummaryRequest` caps a single oversized first message to `maxTranscriptChars` so at least one message is summarized; `stripThinking()` matches `<think>` and `</think>` case-insensitively.
 - P6 assumptions: chat title is auto-set from the first user message when still `"New chat"`; no message previews in the chat list (avoids N+1 reads); rolling summary is shown read-only in a collapsed `<details>` block; `"Roleplay Box"` wordmark is kept beside the `favicon.png` logo image; visual browser check skipped in CLI-only environment.
+- P7 assumptions: `SUPABASE_JS_URL` pinned to `@supabase/supabase-js@2.45.4/+esm`; `DB_PROVIDER` remains `"local"` and `SUPABASE_URL`/`SUPABASE_ANON_KEY` remain empty in `js/config.js` until manual Supabase setup; SQL files verified by static inspection only (not executed in CLI).
 
 ## Known Issues / Lessons
 - None yet.
@@ -71,3 +79,5 @@
 - Router navigation guard for dirty forms.
 - Memories are read by the pipeline but nothing writes them in v1 yet: decide on a manual notes panel (proposed for P6) or automatic extraction.
 - Manual memory notes panel (read by the pipeline, never written in v1).
+- Seed public cards on Supabase (needs a real owner user).
+- Pagination beyond 500 characters and 1000 messages.
