@@ -7,7 +7,7 @@
 | P1 | Design shell from template | done |
 | P2 | Characters | done |
 | P3 | Chat core with mock LLM | done |
-| P4 | Context builder and memory | todo |
+| P4 | Context builder and memory | done |
 | P5 | Supabase db, auth, storage | todo |
 | P6 | Colab gateway (4 cells) | todo |
 | P7 | End-to-end on base model, v1 sign-off | todo |
@@ -24,6 +24,8 @@
 - P1 amendment: added `js/adapters/db/local/store.js` to P1's `owns` list in `architecture.json`.
 - P2 amendment: added `tests/router.test.mjs` and P2 design-shell files to P2's `owns` list in `architecture.json`.
 - P3 amendment: added `css/components/characterCard.css`, `css/pages/explore.css`, `css/pages/character.css` and P3 character-browse files to P3's `owns` list in `architecture.json`.
+- P4 amendment: added `css/pages/editor.css`, `css/pages/library.css`, `tests/editor.test.mjs` and P4 editor/library files to P4's `owns` list in `architecture.json`.
+- editor.extra slot context = `{ mode, card, getValue, setValue (voice_id only), markDirty }`.
 - Card macros decision: character card text may contain `{{char}}` and `{{user}}`, resolved at prompt and render time.
 - Page contract: `js/pages/<name>.js` default-exports `async render(ctx) -> Node`; optional exports `styles[]` and `title`; routing is by filename convention; page-specific CSS goes in `css/pages/<name>.css` and is declared through the page's `styles` export.
 - The `routes` slot is not implemented in v1; routing uses filename convention in `js/router.js`.
@@ -44,6 +46,7 @@
 - P1 assumptions: `auth.js` persists a passwordless `users` map by email so user IDs remain stable across `signOut`/`signIn`; `storage/local.js` rejects leading `/` in paths and encodes binary data via `btoa` for browser/Node portability; `chats.rename` and `memories.add` throw `ValidationError` on empty or over-limit text.
 - P2 assumptions: `js/app.js` guards `window`/`document` access so it imports cleanly in Node 18+; `js/router.js` supports a `navigate(path)` function that dispatches `hashchange` when navigating to the current hash; visual browser check skipped in CLI-only environment.
 - P3 assumptions: `persona` and `example_dialogue` on character detail are visible only to the card owner (`card.owner_id === user.id`); local seeding runs only when `DB_PROVIDER === "local"` and `db.characters.list({ scope: "public" })` is empty; `ensureSeeds` resets its module-level single-flight promise in `finally` after settling; visual browser check skipped in CLI-only environment.
+- P4 assumptions: in-app navigation away from a dirty editor form is NOT blocked because `js/router.js` has no navigation guard (`beforeunload` handles tab close/reload); `avatarPathFor` sanitizes non-alphanumeric card IDs to `"c"` as a defensive fallback; visual browser check skipped in CLI-only environment.
 
 ## Known Issues / Lessons
 - None yet.
@@ -56,3 +59,5 @@
 ## Backlog (not in scope)
 - FAISS or pgvector retrieval over memories (abstract lists it as future work).
 - Persona consistency evaluation numbers for the report.
+- Draft autosave for the character create form.
+- Router navigation guard for dirty forms.

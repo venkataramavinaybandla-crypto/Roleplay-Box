@@ -1,0 +1,76 @@
+/* Role: Styles for the character editor form, avatar preview, and sticky live preview panel. */
+/* Inputs: CSS variables from css/tokens.css. */
+/* Output: Mobile-first two-column editor layout, counters, radios, and error list styling. */
+/* Threats: Horizontal overflow at 375px, overlapping sticky preview, unclear error states. */
+/* Stack: CSS3, css/tokens.css */
+
+.editor-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.editor-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.editor-counter {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.editor-avatar-preview {
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+}
+
+.editor-avatar-img {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.editor-fieldset {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.editor-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.editor-err-list {
+  margin: 0;
+  padding-left: var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--danger);
+}
+
+.editor-delete {
+  margin-left: auto;
+  color: var(--danger);
+}
+
+@media (min-width: 54rem) {
+  .editor-layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .editor-preview {
+    position: sticky;
+    top: 5rem;
+  }
+}
