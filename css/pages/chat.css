@@ -1,0 +1,81 @@
+/* Role: Styles for the Chat page header, summary disclosure, jump button, and sticky composer. */
+/* Inputs: CSS variables from css/tokens.css. */
+/* Output: Mobile-first chat layout with dvh sticky composer and safe-area padding. */
+/* Threats: Composer overlapping messages on mobile, missing safe-area padding, wide-line fatigue. */
+/* Stack: CSS3, css/tokens.css */
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-4);
+}
+
+.chat-head__who {
+  gap: var(--space-2);
+}
+
+.chat-char-link {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.chat-char-deleted {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.chat-title-btn {
+  margin-left: auto;
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-summary {
+  padding: var(--space-3) var(--space-4);
+}
+
+.chat-summary summary {
+  cursor: pointer;
+}
+
+.chat-earlier,
+.chat-jump {
+  align-self: center;
+}
+
+.chat-composer {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-base);
+  margin-top: auto;
+  padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  max-height: 45dvh;
+}
+
+.chat-composer__input {
+  min-height: 2.75rem;
+  max-height: 12rem;
+  resize: none;
+  background: transparent;
+  border-color: transparent;
+}
+
+.chat-composer__input:focus {
+  border-color: var(--border-strong);
+}
+
+.chat-composer__bar {
+  justify-content: flex-end;
+}
+
+.chat-composer__counter {
+  margin-right: auto;
+}
+
+.chat-inline-edit {
+  margin-top: var(--space-3);
+}

@@ -1,0 +1,59 @@
+/* Role: Styles for the Chats list page rows, avatars, and skeleton placeholders. */
+/* Inputs: CSS variables from css/tokens.css and --hue custom property on initials. */
+/* Output: Responsive chat list row layout and action alignment. */
+/* Threats: Overflowing long chat titles on 375px screens, cramped action buttons. */
+/* Stack: CSS3, css/tokens.css */
+
+.chats-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.chats-row__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  flex: 1;
+}
+
+.chats-row__initials {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--text);
+  background: hsl(var(--hue, 210) 28% 20%);
+  flex-shrink: 0;
+}
+
+.chats-row__meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chats-row__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chats-skel {
+  height: 4.5rem;
+}
+
+@media (min-width: 45rem) {
+  .chats-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

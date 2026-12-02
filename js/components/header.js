@@ -57,12 +57,16 @@ export function createHeader({ navigate, config } = {}) {
     }
   });
 
-  const brand = el(
-    "a",
-    { class: "brand", href: "#/" },
-    el("span", { class: "brand__mark", "aria-hidden": "true" }),
-    "Roleplay Box",
-  );
+  const mark = el("img", {
+    src: "favicon.png",
+    alt: "",
+    width: "28",
+    height: "28",
+    class: "brand__mark",
+  });
+  on(mark, "error", () => mark.remove());
+
+  const brand = el("a", { class: "brand", href: "#/" }, mark, "Roleplay Box");
 
   const node = el(
     "header",

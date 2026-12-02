@@ -1,0 +1,13 @@
+/* Role: Overrides P2 brand__mark styling so favicon.png renders cleanly in the header. */
+/* Inputs: Header img.brand__mark element. */
+/* Output: Sized, borderless brand logo image rules. */
+/* Threats: Broken aspect ratio or unwanted box border around logo image. */
+/* Stack: CSS3 */
+
+img.brand__mark {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  box-shadow: none;
+  object-fit: contain;
+}

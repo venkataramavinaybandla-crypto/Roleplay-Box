@@ -1,0 +1,107 @@
+/* Role: Styles for chat message bubbles, inline formatting, streaming cursor, and actions. */
+/* Inputs: CSS variables from css/tokens.css and --hue custom property on initials. */
+/* Output: Bubble layout, avatar/initials, streaming caret, error row, and action bar styles. */
+/* Threats: Motion sickness from cursor blink, overflowing long words, hidden focus outlines. */
+/* Stack: CSS3, css/tokens.css */
+
+.msg__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.msg__avatar,
+.msg__initials {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.msg__avatar {
+  object-fit: cover;
+}
+
+.msg__initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--text);
+  background: hsl(var(--hue, 210) 28% 20%);
+}
+
+.msg__author {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.msg__time {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.msg__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  word-break: break-word;
+}
+
+.msg__para {
+  margin: 0;
+}
+
+.msg__para em {
+  color: var(--text-muted);
+}
+
+.msg.is-streaming .msg__body::after {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 1em;
+  background: var(--accent-halo);
+  vertical-align: text-bottom;
+  animation: rpb-blink 1s steps(2, start) infinite;
+}
+
+@keyframes rpb-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.msg__note {
+  margin-top: var(--space-2);
+}
+
+.msg__error {
+  margin-top: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.msg__actions {
+  margin-top: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.msg__slot:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msg.is-streaming .msg__body::after {
+    animation: none;
+  }
+}

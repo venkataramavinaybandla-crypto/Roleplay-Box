@@ -9,7 +9,7 @@
 | P3 | Chat core with mock LLM | done |
 | P4 | Context builder and memory | done |
 | P5 | Supabase db, auth, storage | done |
-| P6 | Colab gateway (4 cells) | todo |
+| P6 | Colab gateway (4 cells) | done |
 | P7 | End-to-end on base model, v1 sign-off | todo |
 | P8 | Hardening and moderation | todo |
 | P9 | v2: jobs table and worker | todo |
@@ -29,6 +29,9 @@
 - Pipeline API for P6: `createChatPipeline({ db, llm, config })` -> `{ ensureGreeting(chatId), send({chatId,text,signal}), regenerate({chatId,signal}), editAndResend({chatId,messageId,text,signal}), whenIdle() }`; the generators yield `{ type: user_saved | removed | delta | done }`; `done` may carry `aborted`, `interrupted`, `error`.
 - `parseSSE(source, { signal })` in `js/core/sse.js` is what P10's gateway LLM provider must use to turn the response body into text deltas.
 - Summary is invalidated whenever its `upto` message is removed; auto-summary runs in the background, single-flight per chat.
+- P6 amendment: added `css/pages/chat.css`, `css/pages/chats.css`, `css/components/messageBubble.css`, `css/components/branding.css`, `tests/chat.test.mjs` and P6 chat UI files to P6's `owns` list in `architecture.json`.
+- BRANDING: P6 patched P2-owned `index.html` and `js/components/header.js` at the user's request (favicon links and brand mark only); `favicon.png` lives in the project root (`1254x1254` PNG); the old CSS-drawn mark rules in `components.css` are now unused.
+- `message.actions` slot context = `{ message, role, chat }`; `chat.toolbar` slot context = `{ chat, card }`; bubbles render the built-in actions, then the slot.
 - Card macros decision: character card text may contain `{{char}}` and `{{user}}`, resolved at prompt and render time.
 - Page contract: `js/pages/<name>.js` default-exports `async render(ctx) -> Node`; optional exports `styles[]` and `title`; routing is by filename convention; page-specific CSS goes in `css/pages/<name>.css` and is declared through the page's `styles` export.
 - The `routes` slot is not implemented in v1; routing uses filename convention in `js/router.js`.
@@ -51,6 +54,7 @@
 - P3 assumptions: `persona` and `example_dialogue` on character detail are visible only to the card owner (`card.owner_id === user.id`); local seeding runs only when `DB_PROVIDER === "local"` and `db.characters.list({ scope: "public" })` is empty; `ensureSeeds` resets its module-level single-flight promise in `finally` after settling; visual browser check skipped in CLI-only environment.
 - P4 assumptions: in-app navigation away from a dirty editor form is NOT blocked because `js/router.js` has no navigation guard (`beforeunload` handles tab close/reload); `avatarPathFor` sanitizes non-alphanumeric card IDs to `"c"` as a defensive fallback; visual browser check skipped in CLI-only environment.
 - P5 assumptions: when a chat's character was deleted, `chatPipeline` falls back to `{ name: "Character", persona: "" }`; `buildSummaryRequest` caps a single oversized first message to `maxTranscriptChars` so at least one message is summarized; `stripThinking()` matches `<think>` and `</think>` case-insensitively.
+- P6 assumptions: chat title is auto-set from the first user message when still `"New chat"`; no message previews in the chat list (avoids N+1 reads); rolling summary is shown read-only in a collapsed `<details>` block; `"Roleplay Box"` wordmark is kept beside the `favicon.png` logo image; visual browser check skipped in CLI-only environment.
 
 ## Known Issues / Lessons
 - None yet.
@@ -66,3 +70,4 @@
 - Draft autosave for the character create form.
 - Router navigation guard for dirty forms.
 - Memories are read by the pipeline but nothing writes them in v1 yet: decide on a manual notes panel (proposed for P6) or automatic extraction.
+- Manual memory notes panel (read by the pipeline, never written in v1).
