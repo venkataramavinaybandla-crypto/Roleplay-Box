@@ -13,7 +13,7 @@
 | P7 | End-to-end on base model, v1 sign-off | done |
 | P8 | Hardening and moderation | done |
 | P9 | v2: jobs table and worker | built, unverified on Colab |
-| P10 | v2: TTS | todo |
+| P10 | Frontend to gateway link | built, unverified live |
 | P11 | v2: voices per character, v2 sign-off | todo |
 | P12 | v3: image endpoint and GPU lock | todo |
 | P13 | v3: scene-to-image and gallery | todo |
@@ -51,6 +51,11 @@
 - Plugin contract for P11, P12, P13, P15: `gateway/plugins/<name>.py` exports `register(app, ctx) -> dict` of capabilities or `None`; use `ctx.require_user` for auth, `ctx.gpu.acquire(kind, priority)` for GPU work (text 0, later plugins higher numbers), `ctx.limits` and `ctx.http` for shared helpers. P11 registers input and output filters with `ctx.add_input_filter` and `ctx.add_output_filter`; filters are read at request time.
 - MODEL SWITCH: the served alias comes from `MODEL_ALIAS` and `MODEL_FILE` in notebook cell 1; the frontend config `LLM_MODEL` must match the alias or the gateway answers 400 `model_not_loaded`.
 - MANUAL STEPS: (1) run `supabase/003_backend_config.sql` in the Supabase SQL editor; (2) push `gateway/` to the GitHub repo; (3) in Colab Secrets add `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY` (service or secret key, never in the repo), `NGROK_AUTHTOKEN`, optional `NGROK_DOMAIN`, `HF_TOKEN`, `GITHUB_TOKEN` (private repo); (4) fill `REPO_URL`, `MODEL_REPO`, `MODEL_FILE` and `ALLOWED_ORIGINS` at the top of cell 1; (5) run cells 1 to 4 on a T4 runtime; (6) smoke test: `GET <url>/health`, then a POST with a real access token copied from a signed-in browser session. Until this is done P9 is `'built, unverified on Colab'`.
+- P10 amendment: added `css/components/statusPill.css` and P10 frontend-to-gateway files to P10's `owns` list in `architecture.json`.
+- Config flip: `FEATURES` in `js/config.js` flipped from `["auth"]` to `["auth", "health"]`.
+- LLM gateway provider: URL from db.backendConfig (cached 5 min, one refresh-and-retry before the first byte), Bearer token from db.auth, ngrok header on every call, non-stream fallback when health.streaming is false; busy maps to ValidationError code busy.
+- Local provider gateway URL is set by the dev helper setGatewayUrl in db/local/backendConfig.js (callable from the browser console via `import("./js/adapters/db/local/backendConfig.js").then(m => m.default.setGatewayUrl(url))`, no window exposure).
+- MANUAL E2E (pending user steps; P10 stays `'built, unverified live'` until passed): set `DB_PROVIDER` `"supabase"`, fill the Supabase keys, set `LLM_PROVIDER` `"gateway"` and `LLM_MODEL` to the served alias; run Colab cells 1 to 4; sign in; hold 10 consecutive chat turns with streaming; stop Colab and confirm the pill goes `Offline` and a send shows the gateway-down message with Retry; restart cells 3 and 4 and confirm recovery without reloading the page.
 - Card macros decision: character card text may contain `{{char}}` and `{{user}}`, resolved at prompt and render time.
 - Page contract: `js/pages/<name>.js` default-exports `async render(ctx) -> Node`; optional exports `styles[]` and `title`; routing is by filename convention; page-specific CSS goes in `css/pages/<name>.css` and is declared through the page's `styles` export.
 - The `routes` slot is not implemented in v1; routing uses filename convention in `js/router.js`.
@@ -77,6 +82,7 @@
 - P7 assumptions: `SUPABASE_JS_URL` pinned to `@supabase/supabase-js@2.45.4/+esm`; `DB_PROVIDER` remains `"local"` and `SUPABASE_URL`/`SUPABASE_ANON_KEY` remain empty in `js/config.js` until manual Supabase setup; SQL files verified by static inspection only (not executed in CLI).
 - P8 assumptions: `local-user` id from `local/auth.js` is treated as signed-out guest alongside `guest: true` and `id: null`; `register()` awaits `db.auth.onAuthChange(...)` so both sync (local) and async (Supabase) providers work uniformly; visual browser check skipped in CLI-only environment.
 - P9 assumptions: `gateway/requirements.txt` uses the exact suggested pins (`fastapi==0.115.6`, `uvicorn==0.34.0`, `httpx==0.28.1`, `huggingface_hub==0.27.0`, `pyngrok==7.2.2`); gateway verified locally via `unittest` + `MockTransport` while Colab T4 execution remains unverified until manual steps run.
+- P10 assumptions: `setGatewayUrl` throws `ValidationError` on invalid or empty URLs; `health` feature places `role="status"` and `aria-live="polite"` on the label span inside the `<button>` pill so only state-change label updates are announced; `statusPill.css` uses existing `tokens.css` variables only (`--accent-halo` for mismatch dot).
 
 ## Known Issues / Lessons
 - None yet.
