@@ -270,6 +270,7 @@ def create_app(
 
         text_ok = bool(ctx.capabilities.get("text")) and bool(health_cache["ok"])
         caps = {
+            **{k: bool(v) for k, v in ctx.capabilities.items()},
             "text": text_ok,
             "tts": bool(ctx.capabilities.get("tts")),
             "image": bool(ctx.capabilities.get("image")),

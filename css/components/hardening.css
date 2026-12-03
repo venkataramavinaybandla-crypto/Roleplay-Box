@@ -1,0 +1,36 @@
+/* Role: Styles the fixed offline status banner with safe-area and reduced-motion support. */
+/* Inputs: Design tokens from css/tokens.css. */
+/* Output: Accessible top-anchored offline notification banner styling. */
+/* Threats: Overlapping mobile notches, unstyled flash, inaccessible contrast, jarring motion. */
+/* Stack: CSS3 Custom Properties */
+
+.offline-banner {
+  position: fixed;
+  top: max(var(--space-2), env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-modal);
+  max-width: calc(100vw - var(--space-8));
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--danger);
+  background: var(--danger-bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.offline-banner[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offline-banner {
+    transition: none;
+  }
+}

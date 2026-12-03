@@ -14,7 +14,7 @@
 | P8 | Hardening and moderation | done |
 | P9 | v2: jobs table and worker | built, unverified on Colab |
 | P10 | Frontend to gateway link | built, unverified live |
-| P11 | v2: voices per character, v2 sign-off | todo |
+| P11 | Hardening, v1 code-complete | code-complete, pending live E2E |
 | P12 | v3: image endpoint and GPU lock | todo |
 | P13 | v3: scene-to-image and gallery | todo |
 | P14 | v3: deploy to Vercel, final checks | todo |
@@ -56,6 +56,12 @@
 - LLM gateway provider: URL from db.backendConfig (cached 5 min, one refresh-and-retry before the first byte), Bearer token from db.auth, ngrok header on every call, non-stream fallback when health.streaming is false; busy maps to ValidationError code busy.
 - Local provider gateway URL is set by the dev helper setGatewayUrl in db/local/backendConfig.js (callable from the browser console via `import("./js/adapters/db/local/backendConfig.js").then(m => m.default.setGatewayUrl(url))`, no window exposure).
 - MANUAL E2E (pending user steps; P10 stays `'built, unverified live'` until passed): set `DB_PROVIDER` `"supabase"`, fill the Supabase keys, set `LLM_PROVIDER` `"gateway"` and `LLM_MODEL` to the served alias; run Colab cells 1 to 4; sign in; hold 10 consecutive chat turns with streaming; stop Colab and confirm the pill goes `Offline` and a send shows the gateway-down message with Retry; restart cells 3 and 4 and confirm recovery without reloading the page.
+- P11 amendment: updated P11 `owns` in `architecture.json` to `["gateway/plugins/moderation.py", "gateway/tests/test_moderation.py", "js/features/hardening/index.js", "css/components/hardening.css", "tests/hardening.test.mjs", "tests/xss.test.mjs"]` (removed `js/core/moderation.js`, `js/components/emptyState.js`, `tests/moderation.test.mjs`; moderation is server-side only because client checks are bypassable and P5/P6 expose no input hook, and pages already own their empty and error states).
+- Patch to P0-owned `js/dom.js`: `el()` now throws `ValidationError` for `innerHTML`, `outerHTML`, `srcdoc`, non-function `on*` handlers, and unsafe URLs in `href`/`src`/`action`/`formaction`/`xlink:href` (allowing `http:`, `https:`, `mailto:`, `#`, relative values, and `data:image/png|jpeg|webp` on `img` `src` only).
+- Patch to P9-owned `gateway/app.py`: `/health` forwards all `ctx.capabilities` keys so `capabilities.moderation` is reported when `moderation.py` loads.
+- Config flip: `FEATURES` in `js/config.js` flipped from `["auth", "health"]` to `["auth", "health", "hardening"]`.
+- Moderation is server-side in `gateway/plugins/moderation.py`; the client displays the gateway's blocked message through P10's `LlmError` mapping.
+- Hardening feature is `FEATURES` `'hardening'`.
 - Card macros decision: character card text may contain `{{char}}` and `{{user}}`, resolved at prompt and render time.
 - Page contract: `js/pages/<name>.js` default-exports `async render(ctx) -> Node`; optional exports `styles[]` and `title`; routing is by filename convention; page-specific CSS goes in `css/pages/<name>.css` and is declared through the page's `styles` export.
 - The `routes` slot is not implemented in v1; routing uses filename convention in `js/router.js`.
@@ -83,6 +89,23 @@
 - P8 assumptions: `local-user` id from `local/auth.js` is treated as signed-out guest alongside `guest: true` and `id: null`; `register()` awaits `db.auth.onAuthChange(...)` so both sync (local) and async (Supabase) providers work uniformly; visual browser check skipped in CLI-only environment.
 - P9 assumptions: `gateway/requirements.txt` uses the exact suggested pins (`fastapi==0.115.6`, `uvicorn==0.34.0`, `httpx==0.28.1`, `huggingface_hub==0.27.0`, `pyngrok==7.2.2`); gateway verified locally via `unittest` + `MockTransport` while Colab T4 execution remains unverified until manual steps run.
 - P10 assumptions: `setGatewayUrl` throws `ValidationError` on invalid or empty URLs; `health` feature places `role="status"` and `aria-live="polite"` on the label span inside the `<button>` pill so only state-change label updates are announced; `statusPill.css` uses existing `tokens.css` variables only (`--accent-halo` for mismatch dot).
+- P11 assumptions: `gateway/plugins/moderation.py` uses conservative v1 baseline word-boundary term lists (not a trained classifier); `js/dom.js` throws `ValidationError` on blocked props/URLs; `js/features/hardening/index.js` guards `window`/`document` for Node imports.
+
+## V1 Checklist (v1 status: code-complete, pending live E2E)
+| Item | Status |
+|---|---|
+| All tests green (`node --test tests/*.test.mjs` 81/81, `gateway/tests` 15/15) | automated: pass |
+| No `innerHTML` / XSS static + runtime audit | automated: pass |
+| 5-line headers accurate across code files | automated: pass |
+| Mock-mode full conversation | automated: pass |
+| P9 smoke test on Colab T4 | pending live |
+| P10 10-turn E2E with streaming | pending live |
+| Gateway-down recovery | pending live |
+| `/health` shows `capabilities.moderation` true | pending live |
+| Blocked message shows friendly text with no partial leak | pending live |
+| Normal roleplay unaffected | pending live |
+| Supabase RLS check passed | pending live |
+| Two-user isolation | pending live |
 
 ## Known Issues / Lessons
 - None yet.
@@ -108,3 +131,5 @@
 - Cloudflare named tunnel (needs a domain) as a stable alternative.
 - Second llama-server for a second served model.
 - Drive cache of the model file.
+- BACKLOG for P17: CSP and security headers in `vercel.json` (`script-src 'self'` plus the pinned CDN origin, `connect-src` Supabase and the gateway domain, `img-src 'self' data:` Supabase, `frame-ancestors 'none'`, `X-Content-Type-Options`, `Referrer-Policy`).
+- BACKLOG: moderation classifier model, repeat-offender throttling, self-harm output filtering, SRI for CDN scripts.

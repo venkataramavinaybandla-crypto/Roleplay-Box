@@ -11,7 +11,7 @@ export const config = Object.freeze({
   STORAGE_PROVIDER: "local",
   TTS_PROVIDER: "none",
   IMAGE_PROVIDER: "none",
-  FEATURES: Object.freeze(["auth", "health"]),
+  FEATURES: Object.freeze(["auth", "health", "hardening"]),
   SUPABASE_URL: "",
   SUPABASE_ANON_KEY: "",
   CONTEXT_TOKEN_BUDGET: 3000,
