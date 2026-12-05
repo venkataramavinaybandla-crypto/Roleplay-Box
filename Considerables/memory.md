@@ -108,7 +108,9 @@
 | Two-user isolation | pending live |
 
 ## Known Issues / Lessons
-- None yet.
+- P4 bug fix in `js/pages/editor.js`: `renderPreview()` (line 406) and `fill("editor.extra", ...)` ran before `createField(...)` populated `fieldControls`, causing `TypeError: Cannot read properties of undefined (reading 'value')` in `readRawValues()`; moved both after `form` construction and added `readFieldRef(refs, name)`. Standing check: no preview or read function runs before its refs exist.
+- P7 fix in `js/adapters/db/supabase/client.js`: `getClient()` now caches the in-flight `pendingClient` promise (cleared in `resetClient()` / `setClientForTests()` / `finally`) so concurrent calls share one client instance.
+- P8 & P1 test isolation fix in `tests/auth.test.mjs` and `tests/localDb.test.mjs` (plus optional `config` override on `storage/supabase.js` `getUrl`): tests pass explicit config overrides instead of relying on live `js/config.js` values.
 
 ## Open questions
 - Where is the design template folder, and what is its entry file?

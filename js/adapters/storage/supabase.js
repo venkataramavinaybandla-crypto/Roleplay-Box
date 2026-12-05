@@ -48,8 +48,8 @@ function mapStorageError(err, ctx) {
 }
 
 export default {
-  getUrl(path) {
-    const base = typeof config?.SUPABASE_URL === "string" ? config.SUPABASE_URL.replace(/\/+$/, "") : "";
+  getUrl(path, { config: cfg = config } = {}) {
+    const base = typeof cfg?.SUPABASE_URL === "string" ? cfg.SUPABASE_URL.replace(/\/+$/, "") : "";
     if (!base.startsWith("https://") || !path) return "";
     let parsed;
     try {

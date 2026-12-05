@@ -166,7 +166,7 @@ describe("P1 local providers and mock LLM", () => {
     for (const domain of ["auth", "characters", "chats", "messages", "memories"]) {
       assert.equal(typeof db[domain], "object");
     }
-    const llm = await getAdapter("llm");
+    const llm = await getAdapter("llm", { config: { LLM_PROVIDER: "mock" } });
     assert.equal(typeof llm.streamChat, "function");
     assert.equal((await llm.health()).ok, true);
   });

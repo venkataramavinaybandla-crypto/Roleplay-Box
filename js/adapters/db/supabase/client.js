@@ -12,6 +12,7 @@ export const SUPABASE_JS_URL = "https://cdn.jsdelivr.net/npm/@supabase/supabase-
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 let singleton = null;
+let pendingClient = null;
 let testClient = null;
 
 export function isUuid(s) {
@@ -19,17 +20,20 @@ export function isUuid(s) {
 }
 
 export function setClientForTests(fake) {
+  pendingClient = null;
   testClient = fake;
 }
 
 export function resetClient() {
   singleton = null;
+  pendingClient = null;
   testClient = null;
 }
 
 export async function getClient({ config = defaultConfig, createClient } = {}) {
   if (testClient) return testClient;
   if (singleton) return singleton;
+  if (pendingClient) return pendingClient;
 
   const url = config?.SUPABASE_URL;
   const key = config?.SUPABASE_ANON_KEY;
@@ -37,21 +41,29 @@ export async function getClient({ config = defaultConfig, createClient } = {}) {
     throw new DbError("Set SUPABASE_URL and SUPABASE_ANON_KEY in js/config.js", { code: "config" });
   }
 
-  let factory = createClient;
-  if (typeof factory !== "function") {
-    const mod = await import(SUPABASE_JS_URL);
-    factory = mod.createClient;
-  }
+  pendingClient = (async () => {
+    try {
+      let factory = createClient;
+      if (typeof factory !== "function") {
+        const mod = await import(SUPABASE_JS_URL);
+        factory = mod.createClient;
+      }
 
-  singleton = factory(url, key, {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      flowType: "pkce",
-      detectSessionInUrl: true,
-    },
-  });
-  return singleton;
+      singleton = factory(url, key, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          flowType: "pkce",
+          detectSessionInUrl: true,
+        },
+      });
+      return singleton;
+    } finally {
+      pendingClient = null;
+    }
+  })();
+
+  return pendingClient;
 }
 
 export async function getSession(opts) {

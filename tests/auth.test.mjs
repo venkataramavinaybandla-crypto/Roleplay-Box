@@ -51,10 +51,14 @@ describe("P8 authModal, auth feature, and supabase storage", () => {
   });
 
   it("storage validates paths and getUrl builds encoded public URLs purely", () => {
-    assert.equal(storage.getUrl("avatars/u1/card.webp"), "");
-    assert.equal(storage.getUrl("../evil.png"), "");
-    assert.equal(storage.getUrl("single"), "");
-    assert.equal(storage.getUrl("/avatars/u1/a.png"), "");
+    assert.equal(storage.getUrl("avatars/u1/card.webp", { config: { SUPABASE_URL: "" } }), "");
+    assert.equal(
+      storage.getUrl("avatars/u1/card.webp", { config: { SUPABASE_URL: "https://demo.supabase.co" } }),
+      "https://demo.supabase.co/storage/v1/object/public/avatars/u1/card.webp",
+    );
+    assert.equal(storage.getUrl("../evil.png", { config: { SUPABASE_URL: "https://demo.supabase.co" } }), "");
+    assert.equal(storage.getUrl("single", { config: { SUPABASE_URL: "https://demo.supabase.co" } }), "");
+    assert.equal(storage.getUrl("/avatars/u1/a.png", { config: { SUPABASE_URL: "https://demo.supabase.co" } }), "");
   });
 
   it("storage upload and remove enforce MIME, size, ownership, 413 mapping, and 404 ignore", async () => {

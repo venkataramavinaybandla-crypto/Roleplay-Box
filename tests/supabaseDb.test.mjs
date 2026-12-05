@@ -210,4 +210,21 @@ describe("P7 supabase DB adapter", () => {
     }
     assert.equal((await db.auth.getUser()).id, U1);
   });
+
+  it("getClient deduplicates concurrent creation calls so createClient runs once", async () => {
+    let calls = 0;
+    const fake = { auth: {} };
+    const cfg = { SUPABASE_URL: "https://example.supabase.co", SUPABASE_ANON_KEY: "anon-key" };
+    const createClient = () => {
+      calls++;
+      return fake;
+    };
+    const [a, b] = await Promise.all([
+      getClient({ config: cfg, createClient }),
+      getClient({ config: cfg, createClient }),
+    ]);
+    assert.equal(calls, 1);
+    assert.equal(a, fake);
+    assert.equal(b, fake);
+  });
 });

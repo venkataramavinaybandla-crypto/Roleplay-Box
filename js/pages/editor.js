@@ -24,6 +24,19 @@ const ALLOWED_AVATAR_TYPES = new Set(["image/png", "image/jpeg", "image/webp"]);
 const MAX_AVATAR_INPUT_BYTES = 5 * 1024 * 1024;
 const MAX_AVATAR_STORED_BYTES = 1024 * 1024;
 
+export function readFieldRef(refs, name) {
+  const ctrl = refs ? refs[name] : undefined;
+  if (!ctrl) {
+    console.warn(`editor: missing field ref "${name}"`);
+    return "";
+  }
+  if (Array.isArray(ctrl)) {
+    const checked = ctrl.find((radio) => radio && radio.checked);
+    return checked ? checked.value : "";
+  }
+  return typeof ctrl.value === "string" ? ctrl.value : "";
+}
+
 export function formToCard(values = {}) {
   const trim = (v) => (v === undefined || v === null ? "" : String(v).trim());
   const vis = trim(values.visibility);
@@ -333,6 +346,7 @@ export default async function render(ctx) {
   const radioPublic = el("input", { type: "radio", name: "visibility", value: "public", id: "ed-vis-public" });
   radioPrivate.checked = (card.visibility || "private") !== "public";
   radioPublic.checked = card.visibility === "public";
+  fieldControls.visibility = [radioPrivate, radioPublic];
   on(radioPrivate, "change", () => {
     setDirty(true);
     schedulePreview();
@@ -344,34 +358,20 @@ export default async function render(ctx) {
 
   function readRawValues() {
     return {
-      name: fieldControls.name.value,
-      tagline: fieldControls.tagline.value,
+      name: readFieldRef(fieldControls, "name"),
+      tagline: readFieldRef(fieldControls, "tagline"),
       avatar_path: avatarRemoved ? "" : card.avatar_path || "",
-      persona: fieldControls.persona.value,
-      scenario: fieldControls.scenario.value,
-      greeting: fieldControls.greeting.value,
-      example_dialogue: fieldControls.example_dialogue.value,
-      tags: tagsInput.value,
-      visibility: radioPublic.checked ? "public" : "private",
+      persona: readFieldRef(fieldControls, "persona"),
+      scenario: readFieldRef(fieldControls, "scenario"),
+      greeting: readFieldRef(fieldControls, "greeting"),
+      example_dialogue: readFieldRef(fieldControls, "example_dialogue"),
+      tags: readFieldRef(fieldControls, "tags"),
+      visibility: readFieldRef(fieldControls, "visibility") || "private",
       voice_id: voiceIdValue,
     };
   }
 
   const extraSlot = el("div", { class: "slot-box" });
-  fill("editor.extra", extraSlot, {
-    mode,
-    card,
-    getValue: (field) => formToCard(readRawValues())[field],
-    setValue: (field, value) => {
-      if (field !== "voice_id") {
-        console.warn(`editor.extra setValue is allowed only for "voice_id", got "${String(field)}"`);
-        return;
-      }
-      voiceIdValue = String(value ?? "");
-      setDirty(true);
-    },
-    markDirty: () => setDirty(true),
-  });
 
   const previewMount = el("div", { class: "stack" });
 
@@ -402,8 +402,6 @@ export default async function render(ctx) {
     clearTimeout(previewTimer);
     previewTimer = setTimeout(renderPreview, 150);
   }
-
-  renderPreview();
 
   const saveBtn = el("button", { type: "submit", class: "btn btn--primary" }, "Save character");
   const cancelBtn = el("button", { type: "button", class: "btn btn--ghost" }, "Cancel");
@@ -529,6 +527,22 @@ export default async function render(ctx) {
     extraSlot,
     actionRow,
   );
+
+  fill("editor.extra", extraSlot, {
+    mode,
+    card,
+    getValue: (field) => formToCard(readRawValues())[field],
+    setValue: (field, value) => {
+      if (field !== "voice_id") {
+        console.warn(`editor.extra setValue is allowed only for "voice_id", got "${String(field)}"`);
+        return;
+      }
+      voiceIdValue = String(value ?? "");
+      setDirty(true);
+    },
+    markDirty: () => setDirty(true),
+  });
+  renderPreview();
 
   on(form, "submit", async (e) => {
     e.preventDefault();
