@@ -15,9 +15,12 @@
 | P9 | v2: jobs table and worker | built, unverified on Colab |
 | P10 | Frontend to gateway link | built, unverified live |
 | P11 | Hardening, v1 code-complete | code-complete, pending live E2E |
-| P12 | v3: image endpoint and GPU lock | todo |
-| P13 | v3: scene-to-image and gallery | todo |
-| P14 | v3: deploy to Vercel, final checks | todo |
+| P12 | Jobs table and worker (v2) | built, unverified live |
+| P13 | TTS plugin and play button (v2) | todo |
+| P14 | Voice per character, v2 sign-off | todo |
+| P15 | Image backend on the T4 (v3) | todo |
+| P16 | Scene-to-image and gallery (v3) | todo |
+| P17 | Deploy to Vercel (v3) | todo |
 
 ## Decisions
 - Docs (`agents.md`, `context.md`, `architecture.json`, `memory.md`, `workflows.md`) live in `Considerables/`, while code is generated at the project root.
@@ -62,6 +65,10 @@
 - Config flip: `FEATURES` in `js/config.js` flipped from `["auth", "health"]` to `["auth", "health", "hardening"]`.
 - Moderation is server-side in `gateway/plugins/moderation.py`; the client displays the gateway's blocked message through P10's `LlmError` mapping.
 - Hardening feature is `FEATURES` `'hardening'`.
+- P12 amendment: updated P12 `owns` in `architecture.json` and corrected the Phase status roadmap (P12-P17) in `memory.md`.
+- Patch to P9-owned `gateway/app.py`: added `register_job_handler`, `add_startup_hook`, `add_shutdown_hook` to `GatewayContext`, lifespan hook execution, and preserved list capabilities (`job_kinds`) in `_load_plugins` and `/health`.
+- Jobs contract: `db.jobs` provides `create({kind, payload})`, `get(id)`, `list({limit, status})`, `cancel(id)`, and synchronous `subscribe(id, cb) -> unsubscribe` (Supabase Realtime `postgres_changes` with 3 s polling fallback; local in-memory mock worker).
+- MANUAL STEPS: run `supabase/004_jobs.sql` in the Supabase SQL editor; ensure `SUPABASE_SERVICE_KEY` is set in Colab Secrets and run the full 4-cell notebook.
 - Card macros decision: character card text may contain `{{char}}` and `{{user}}`, resolved at prompt and render time.
 - Page contract: `js/pages/<name>.js` default-exports `async render(ctx) -> Node`; optional exports `styles[]` and `title`; routing is by filename convention; page-specific CSS goes in `css/pages/<name>.css` and is declared through the page's `styles` export.
 - The `routes` slot is not implemented in v1; routing uses filename convention in `js/router.js`.
@@ -90,6 +97,7 @@
 - P9 assumptions: `gateway/requirements.txt` uses the exact suggested pins (`fastapi==0.115.6`, `uvicorn==0.34.0`, `httpx==0.28.1`, `huggingface_hub==0.27.0`, `pyngrok==7.2.2`); gateway verified locally via `unittest` + `MockTransport` while Colab T4 execution remains unverified until manual steps run.
 - P10 assumptions: `setGatewayUrl` throws `ValidationError` on invalid or empty URLs; `health` feature places `role="status"` and `aria-live="polite"` on the label span inside the `<button>` pill so only state-change label updates are announced; `statusPill.css` uses existing `tokens.css` variables only (`--accent-halo` for mismatch dot).
 - P11 assumptions: `gateway/plugins/moderation.py` uses conservative v1 baseline word-boundary term lists (not a trained classifier); `js/dom.js` throws `ValidationError` on blocked props/URLs; `js/features/hardening/index.js` guards `window`/`document` for Node imports.
+- P12 assumptions: jobs payload is capped at 32768 bytes (plain JSON object) across SQL, JS, and Python; `jobs_worker` retries once on transient failure (max 2 attempts) and acquires `ctx.gpu` at priority 10 (text is 0).
 
 ## V1 Checklist (v1 status: code-complete, pending live E2E)
 | Item | Status |

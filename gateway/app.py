@@ -2,12 +2,14 @@
 # Inputs: Environment settings, optional injected http/verifier/plugins_dir, HTTP requests.
 # Output: Configured FastAPI application with /health, CORS, error handlers, and plugins.
 # Threats: Wildcard CORS, startup crash from bad plugins, secret leakage in logs/errors.
-# Stack: contextlib, dataclasses, importlib.util, logging, os, pathlib, time, uuid, fastapi, httpx, auth, gpulock, limits
+# Stack: asyncio, contextlib, dataclasses, importlib.util, inspect, logging, os, pathlib, time, uuid, fastapi, httpx, auth, gpulock, limits
 from __future__ import annotations
 
+import asyncio
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 import importlib.util
+import inspect
 import logging
 import os
 from pathlib import Path
@@ -110,9 +112,12 @@ class GatewayContext:
         self.ip_limiter = RateLimiter(settings.ip_rate_per_min, max(1, settings.ip_rate_per_min))
         self.auth_fail_limiter = RateLimiter(settings.auth_fail_per_min, max(1, settings.auth_fail_per_min))
         self.user_slots = UserSlots(settings.user_concurrency)
-        self.capabilities: dict[str, bool] = {"text": False, "tts": False, "image": False}
+        self.capabilities: dict[str, Any] = {"text": False, "tts": False, "image": False}
         self.input_filters: list[Callable[..., Any]] = []
         self.output_filters: list[Callable[[str], Any]] = []
+        self.job_handlers: dict[str, Callable[[dict[str, Any]], Any]] = {}
+        self.startup_hooks: list[Callable[[], Any]] = []
+        self.shutdown_hooks: list[Callable[[], Any]] = []
         self.plugin_errors: list[dict[str, str]] = []
 
     def add_input_filter(self, fn: Callable[..., Any]) -> None:
@@ -120,6 +125,21 @@ class GatewayContext:
 
     def add_output_filter(self, factory: Callable[[str], Any]) -> None:
         self.output_filters.append(factory)
+
+    def register_job_handler(self, kind: str, handler: Callable[[dict[str, Any]], Any]) -> None:
+        if not isinstance(kind, str) or not kind.strip():
+            raise ValueError("Job handler kind must be a non-empty string")
+        if not callable(handler):
+            raise TypeError("Job handler must be callable")
+        self.job_handlers[kind.strip()] = handler
+        if "job_kinds" in self.capabilities:
+            self.capabilities["job_kinds"] = sorted(self.job_handlers.keys())
+
+    def add_startup_hook(self, fn: Callable[[], Any]) -> None:
+        self.startup_hooks.append(fn)
+
+    def add_shutdown_hook(self, fn: Callable[[], Any]) -> None:
+        self.shutdown_hooks.append(fn)
 
     async def require_user(self, request: Request) -> str:
         ip = client_ip(request)
@@ -166,7 +186,8 @@ def _load_plugins(app: FastAPI, ctx: GatewayContext, plugins_dir: Path) -> None:
             caps = mod.register(app, ctx)
             if isinstance(caps, dict):
                 for k, v in caps.items():
-                    ctx.capabilities[str(k)] = bool(v)
+                    key = str(k)
+                    ctx.capabilities[key] = list(v) if isinstance(v, list) else bool(v)
         except Exception as exc:
             err_name = type(exc).__name__
             logger.warning("Plugin %s failed: %s", path.name, err_name)
@@ -192,9 +213,20 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
+        for hook in ctx.startup_hooks:
+            res = hook()
+            if inspect.isawaitable(res):
+                await res
         try:
             yield
         finally:
+            for hook in ctx.shutdown_hooks:
+                try:
+                    res = hook()
+                    if inspect.isawaitable(res):
+                        await res
+                except Exception as exc:
+                    logger.warning("Shutdown hook failed: %s", type(exc).__name__)
             if owns_http:
                 await shared_http.aclose()
 
@@ -269,8 +301,8 @@ def create_app(
             health_cache["expires"] = now + 3.0
 
         text_ok = bool(ctx.capabilities.get("text")) and bool(health_cache["ok"])
-        caps = {
-            **{k: bool(v) for k, v in ctx.capabilities.items()},
+        caps: dict[str, Any] = {
+            **{k: (list(v) if isinstance(v, list) else bool(v)) for k, v in ctx.capabilities.items()},
             "text": text_ok,
             "tts": bool(ctx.capabilities.get("tts")),
             "image": bool(ctx.capabilities.get("image")),
